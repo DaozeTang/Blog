@@ -9,31 +9,22 @@ eleventyExcludeFromCollections: true
 {% if pagination.pageNumber == 0 %}
 <section class="cover">
     <div class="cover__main">
-        <h1 class="cover__title" aria-label="Field notes.">
-            <span class="cover__word">Field</span>
-            <span class="cover__word">Notes<span class="cover__dot">.</span></span>
-        </h1>
+        <h1 class="cover__title">Field Notes<span class="cover__dot">.</span></h1>
         <p class="cover__lede">Technical notes on deep learning, computer vision, Linux ops, and the occasional
             rabbit hole &mdash; written down so I only have to debug things once.</p>
-        <ul class="cover__meta" aria-label="Blog at a glance">
-            <li><a class="cover__tag" href="/archive/"><span class="cover__tag-k">Posts</span><span class="cover__tag-v">{{ collections.posts.size }}</span></a></li>
-            <li><a class="cover__tag" href="/archive/#categories"><span class="cover__tag-k">Categories</span><span class="cover__tag-v">{{ collections.categories.size }}</span></a></li>
-            <li><a class="cover__tag" href="/archive/#tags"><span class="cover__tag-k">Tags</span><span class="cover__tag-v">{{ collections.tagList.size }}</span></a></li>
-            <li><a class="cover__tag cover__tag--feed" href="/rss.xml"><span class="cover__tag-k">Feed</span><span class="cover__tag-v">RSS</span></a></li>
+        <a class="cover__search" href="/search/" data-open-search aria-keyshortcuts="/">
+            <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span>Search the archive</span>
+            <kbd aria-hidden="true">/</kbd>
+        </a>
+        <ul class="cover__meta" aria-label="Browse the archive">
+            <li><a class="cover__tag" href="/archive/">Posts <span class="cover__tag-v">{{ collections.posts.size }}</span></a></li>
+            <li><a class="cover__tag" href="/archive/#categories">Categories <span class="cover__tag-v">{{ collections.categories.size }}</span></a></li>
+            <li><a class="cover__tag" href="/archive/#tags">Tags <span class="cover__tag-v">{{ collections.tagList.size }}</span></a></li>
         </ul>
-        <div class="cover__console">
-            <a class="cover__search" href="/search/" data-open-search aria-label="Search the archive, shortcut slash">
-                <span class="cover__search-prompt" aria-hidden="true">&gt;</span>
-                <span class="cover__search-label">Search the archive</span>
-                <span class="cover__search-hint" aria-hidden="true">local index</span>
-                <kbd aria-hidden="true">/</kbd>
-                <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </a>
-            <p class="cover__console-note"><span class="led" aria-hidden="true"></span>Full-text index &middot; runs in your browser</p>
-        </div>
     </div>
 
-    <aside class="cover__side" aria-label="Field station plate">
+    <figure class="cover__side">
         <div class="plate js-plate cover__plate">
             <canvas class="plate__canvas" data-scene="station" role="img" aria-label="False-colour aerial view of a field station at night: a lab building with lit skylights, a dish antenna, a solar array and a cat on the gravel"></canvas>
             <span class="plate__frame" aria-hidden="true"></span>
@@ -49,8 +40,8 @@ eleventyExcludeFromCollections: true
                 <span class="plate__north">N &uarr;</span>
             </div>
         </div>
-        <p class="px-caption cover__fig">fig.01 — field station 01 · object detection, live</p>
-    </aside>
+        <figcaption class="px-caption cover__fig">Field station 01 &middot; live object detection</figcaption>
+    </figure>
 </section>
 {% endif %}
 
@@ -61,7 +52,6 @@ eleventyExcludeFromCollections: true
 <div class="split">
     <section class="sec" aria-labelledby="feed-title">
         <header class="sec-head">
-            <span class="sec-head__no" aria-hidden="true">01</span>
             <h2 class="sec-head__title" id="feed-title">{% if pagination.pageNumber == 0 %}Latest posts{% else %}More posts{% endif %}<span class="sec-head__dot">.</span></h2>
             <span class="sec-head__rule" aria-hidden="true"></span>
             <div class="sec-head__aside">

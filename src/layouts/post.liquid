@@ -2,7 +2,8 @@
 layout: base.liquid
 ogType: article
 ---
-<article class="post" data-pagefind-body>
+{% capture tocHtml %}{{ content | tocList }}{% endcapture %}
+<article class="post{% if tocHtml == '' %} post--no-toc{% endif %}" data-pagefind-body>
     <div class="progress" id="reading-progress" aria-hidden="true">
         {% for i in (1..32) %}<span class="progress__seg"></span>{% endfor %}
     </div>
@@ -35,11 +36,7 @@ ogType: article
         {% endif %}
     </header>
 
-    {% capture tocHtml %}{{ content | tocList }}{% endcapture %}
     <div class="post-body{% if tocHtml == '' %} no-toc{% endif %}">
-        <div class="prose">
-            {{ content }}
-        </div>
         {% if tocHtml != '' %}
         <aside class="post-toc" aria-label="Table of contents" data-pagefind-ignore>
             <nav class="toc post-toc__panel">
@@ -50,6 +47,9 @@ ogType: article
             </nav>
         </aside>
         {% endif %}
+        <div class="prose">
+            {{ content }}
+        </div>
     </div>
 
     <p class="visually-hidden" id="copy-status" role="status" aria-live="polite" data-pagefind-ignore></p>

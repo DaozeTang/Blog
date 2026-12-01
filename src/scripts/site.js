@@ -279,8 +279,8 @@
 
     function pagefindUnavailable() {
         if (!searchTarget) return;
-        searchTarget.innerHTML = '<p class="search-unavailable">Search index not available in this build. ' +
-            '<a href="/search/">Open the full search page</a>, or run <code>npm run build</code> to generate it.</p>';
+        searchTarget.innerHTML = '<p class="search-unavailable" role="status">Search is temporarily unavailable. ' +
+            '<a href="/archive/">Browse the archive</a>.</p>';
     }
 
     function initPagefind() {
@@ -303,6 +303,7 @@
                 return;
             }
             pagefindState = "ready";
+            searchTarget.textContent = "";
             new PagefindUI({
                 element: "#navbar-search",
                 showSubResults: true,

@@ -96,7 +96,7 @@ headExtra: '<link href="/pagefind/pagefind-ui.css" rel="stylesheet">'
         window.addEventListener("DOMContentLoaded", function () {
             if (typeof PagefindUI === "undefined") {
                 document.getElementById("search").innerHTML =
-                    '<p class="search-unavailable">Search index not available in this build. Run <code>npm run build</code> to generate it.</p>';
+                    '<p class="search-unavailable" role="status">Search is temporarily unavailable. <a href="/archive/">Browse the archive</a>.</p>';
                 return;
             }
             new PagefindUI({

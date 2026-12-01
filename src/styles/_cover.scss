@@ -1,74 +1,79 @@
-// =============================================================================
-//  COVER — the field station plate: a monumental field-notes poster on the
-//  left, the live station plate on the right.
-// =============================================================================
-
+// The station plate shares the cover with search and the archive index.
 .cover {
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: var(--s-8) var(--s-9);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+    gap: var(--s-5) var(--s-9);
     align-items: center;
-    padding: var(--s-7) 0 var(--s-8);
+    padding: var(--s-3) 0 var(--s-7);
 }
 
-.cover__main {
+.cover__main,
+.cover__side {
     min-width: 0;
 }
 
-/* Two stacked words set like a false-colour print. Silkscreen renders on its
-   8px grid, so every breakpoint below is a multiple of 8. */
 .cover__title {
-    max-width: 8ch;
     margin: 0;
-    color: var(--ink);
-    font-family: var(--f-pixel);
-    font-size: 104px;
-    font-weight: 400;
-    line-height: 0.84;
-    letter-spacing: -0.02em;
+    font-size: 80px;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
-    text-shadow:
-        2px 0 0 var(--coral-soft),
-        -2px 0 0 var(--blue-soft);
-    animation: wipe-in 480ms steps(6, end) both;
-}
-
-.cover__word {
-    display: block;
-    width: max-content;
-    max-width: 100%;
-}
-
-.cover__word + .cover__word {
-    margin-top: 6px;
 }
 
 .cover__dot {
     color: var(--accent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .cover__title {
-        animation: none;
-    }
-}
-
 .cover__lede {
-    max-width: 46ch;
-    margin: var(--s-5) 0 0;
+    max-width: 45ch;
+    margin: var(--s-4) 0 0;
     color: var(--ink-2);
     font-size: var(--t-body-lg);
-    line-height: 1.85;
+    line-height: 1.65;
 }
 
-/* Instrument tags: a hairline strip of key / count pairs, not pills. */
+.cover__search {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-3);
+    width: 100%;
+    max-width: 28rem;
+    min-height: 48px;
+    margin-top: var(--s-5);
+    padding: var(--s-2) var(--s-3);
+    border: var(--bw-2) solid var(--accent);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--t-body);
+    line-height: 1.4;
+    transition: var(--move);
+}
+
+.cover__search .ico {
+    color: var(--accent);
+}
+
+.cover__search:hover {
+    background: var(--accent-soft);
+}
+
+.cover__search:focus-visible {
+    outline: var(--bw) solid var(--accent);
+    outline-offset: 3px;
+}
+
+.cover__search kbd {
+    font-size: var(--t-micro);
+    line-height: 1.2;
+}
+
 .cover__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin: var(--s-5) 0 0;
-    padding: var(--s-3) 0 0;
-    border-top: var(--bw-2) solid var(--line);
+    gap: var(--s-1) var(--s-4);
+    margin: var(--s-2) 0 0;
+    padding: 0;
     list-style: none;
 }
 
@@ -80,153 +85,32 @@
     display: inline-flex;
     align-items: baseline;
     gap: var(--s-2);
-    padding: 4px 8px 4px 7px;
-    border: var(--bw-2) solid var(--line);
-    background: transparent;
-    color: var(--ink-2);
-    transition: var(--move);
+    padding: var(--s-2) 0;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
 }
 
-.cover__tag:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--ink);
-}
-
-.cover__tag-k {
-    color: var(--ink-4);
-    font-family: var(--f-mono);
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+.cover__tag:hover,
+.cover__tag:focus-visible {
+    color: var(--accent);
+    text-decoration-color: currentColor;
 }
 
 .cover__tag-v {
     color: var(--ink);
-    font-family: var(--f-readout);
-    font-size: 19px;
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
     font-variant-numeric: tabular-nums;
-    line-height: 0.9;
-    letter-spacing: 0.02em;
 }
-
-.cover__tag:hover .cover__tag-k,
-.cover__tag:hover .cover__tag-v {
-    color: var(--accent);
-}
-
-.cover__tag--feed .cover__tag-v {
-    font-family: var(--f-mono);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-/* The search affordance reads as the first line of a console session. */
-.cover__console {
-    margin-top: var(--s-6);
-}
-
-.cover__search {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 11px 11px 11px 13px;
-    border: var(--bw-2) solid var(--line-strong);
-    background: var(--bg-2);
-    box-shadow: inset 0 1px 0 var(--px-hi);
-    color: var(--ink-2);
-    font-family: var(--f-mono);
-    font-size: 12px;
-    line-height: 1.4;
-    text-align: left;
-    transition: var(--move);
-}
-
-.cover__search:hover {
-    border-color: var(--accent);
-    background: var(--surface);
-    color: var(--ink);
-}
-
-.cover__search:focus-visible {
-    outline: var(--bw) solid var(--accent);
-    outline-offset: 3px;
-}
-
-.cover__search-prompt {
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.cover__search-label {
-    min-width: 0;
-    overflow: hidden;
-    letter-spacing: 0.02em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cover__search-hint {
-    padding-left: 10px;
-    border-left: var(--bw-2) solid var(--line);
-    color: var(--ink-4);
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.cover__search kbd {
-    font-size: 10px;
-    line-height: 1.2;
-}
-
-.cover__search .ico {
-    width: 14px;
-    height: 14px;
-    color: var(--ink-4);
-    transition: transform var(--tick), color var(--tick);
-}
-
-.cover__search:hover .ico {
-    color: var(--accent);
-    transform: translateX(3px);
-}
-
-.cover__console-note {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: var(--s-2) 0 0;
-    color: var(--ink-4);
-    font-family: var(--f-mono);
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.cover__console-note .led {
-    width: 4px;
-    height: 4px;
-    box-shadow: none;
-}
-
-/* -----------------------------------------------------------------------------
-   Side: the field station plate. The old workshop canvas keeps its id and scene,
-   so the pixel-scene script keeps running unchanged.
-   -------------------------------------------------------------------------- */
 
 .cover__side {
-    display: grid;
-    gap: var(--s-3);
-    align-content: center;
-    min-width: 0;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0;
+    justify-self: end;
 }
 
 .cover__plate {
@@ -235,74 +119,75 @@
 }
 
 .cover__fig {
-    margin: 0;
+    margin-top: var(--s-3);
+    font-size: var(--t-micro);
 }
 
-/* -----------------------------------------------------------------------------
-   Responsive
-   -------------------------------------------------------------------------- */
-
-@media (max-width: 1280px) {
-    .cover__title {
-        font-size: 96px;
-    }
+.cover + .split {
+    margin-top: 0;
 }
 
 @media (max-width: 1100px) {
+    .cover {
+        column-gap: var(--s-6);
+    }
+
     .cover__title {
-        font-size: 88px;
+        font-size: 64px;
     }
 }
 
-@media (max-width: 1023px) {
+@media (min-width: 721px) and (max-width: 900px) {
+    .cover__title {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 720px) {
     .cover {
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--s-7);
-        padding-top: var(--s-6);
+        gap: var(--s-4);
+        padding-top: 0;
+        padding-bottom: var(--s-5);
     }
 
     .cover__title {
-        font-size: 72px;
-    }
-
-    .cover__side {
-        max-width: 620px;
-    }
-}
-
-@media (max-width: 560px) {
-    .cover {
-        padding-bottom: var(--s-6);
-    }
-
-    .cover__title {
-        font-size: 56px;
-        text-shadow:
-            1px 0 0 var(--coral-soft),
-            -1px 0 0 var(--blue-soft);
-    }
-
-    .cover__word + .cover__word {
-        margin-top: 2px;
+        font-size: 40px;
     }
 
     .cover__lede {
-        font-size: 16px;
-    }
-
-    .cover__search-hint {
-        display: none;
+        margin-top: var(--s-3);
+        font-size: var(--t-body);
     }
 
     .cover__search {
-        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        margin-top: var(--s-4);
     }
 
+    .cover__side {
+        justify-self: start;
+    }
+
+    .cover__plate {
+        max-width: 17.5rem;
+    }
+
+    .cover + .split .sec-head {
+        justify-content: space-between;
+        margin-bottom: var(--s-3);
+    }
+
+    .cover + .split .sec-head__rule {
+        display: none;
+    }
+}
+
+@media (pointer: coarse) {
     .cover__tag {
-        flex: 1 1 auto;
+        padding-block: var(--s-3);
     }
 
-    .cover__fig {
-        font-size: 9px;
+    .cover__search kbd {
+        display: none;
     }
 }

@@ -3,6 +3,16 @@
 //  prose on the void, and a comments plate. Shared prose owns the body type.
 // =============================================================================
 
+.post,
+.comments {
+    max-width: 67rem;
+    margin-inline: auto;
+}
+
+.post--no-toc {
+    max-width: 48rem;
+}
+
 /* Reading progress: a two-pixel meter pinned under the masthead. */
 .progress {
     position: fixed;
@@ -54,7 +64,7 @@
 }
 
 .post-title {
-    max-width: 30ch;
+    max-width: 50rem;
     margin: 0;
     color: var(--ink);
     font-family: var(--f-dot);
@@ -161,22 +171,26 @@
 
 .post-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: var(--s-9) var(--s-8);
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 16rem);
+    grid-template-areas: "article contents";
+    gap: var(--s-6) var(--s-8);
     align-items: start;
     margin-top: var(--s-7);
 }
 
 .post-body.no-toc {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "article";
 }
 
 .post-body > .prose {
+    grid-area: article;
     min-width: 0;
 }
 
 .post-toc {
     position: sticky;
+    grid-area: contents;
     top: calc(var(--header-h) + 24px);
     min-width: 0;
 }
@@ -424,23 +438,15 @@
    Responsive
    -------------------------------------------------------------------------- */
 
-@media (max-width: 1100px) {
+@media (max-width: 860px) {
     .post-body {
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--s-6);
+        grid-template-areas: "contents" "article";
     }
 
     .post-toc {
         position: static;
-        order: -1;
-    }
-
-    .post-toc__panel {
-        max-width: 620px;
-    }
-
-    .post-title {
-        max-width: 30ch;
+        max-width: 68ch;
     }
 }
 
