@@ -1,24 +1,4 @@
-<footer class="footer" id="site-footer">
-    <div class="shell">
-        <div class="footer__edge">end of line</div>
-        <div class="footer__hud panel">
-            <div class="footer__leds" aria-hidden="true">
-                <span class="led led--blink"></span>
-                <span class="led led--gold"></span>
-                <span class="led led--coral"></span>
-            </div>
-            <div class="footer__note">{{ site.footer_text }}</div>
-            <div class="footer__meta">
-                <span>&copy; {{ site.start_year }}–{{ "now" | date: "%Y" }} {{ site.author.name }}</span>
-                <span class="footer__sep">&#9670;</span>
-                <span class="footer__clock" id="footer-clock" aria-hidden="true">--:--:--</span>
-                <span class="footer__sep">&#9670;</span>
-                <a href="/rss.xml">RSS</a>
-                <a href="/sitemap.xml">Sitemap</a>
-                <a href="/archive/">Archive</a>
-                <span class="footer__sep">&#9670;</span>
-                <span>16-bit &middot; no cookies</span>
-            </div>
-        </div>
-    </div>
-</footer>
+<footer class="footer"><div class="shell">
+<div class="foot-main"><a class="wordmark" href="/"><svg class="ico" aria-hidden="true"><use href="#i-leaf"></use></svg> Daoze Tang</a><nav aria-label="页脚导航"><a href="{{ site.author.homepage }}">个人主页</a><a href="/archive/">文章归档</a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></nav></div>
+<div class="foot-imprint"><span>© {{ site.start_year }}–{{ "now" | date: "%Y" }} {{ site.author.name }}</span><span>技术手记 · Field Notes</span></div>
+</div></footer>

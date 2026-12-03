@@ -1,5 +1,5 @@
 /* =============================================================================
-   PIXEL LOG — blog behaviour.
+   Field Notes — blog behaviour.
    Progressive enhancement only: search falls back to /search/, code blocks keep
    their plain markup, images stay readable without the lightbox.
    ============================================================================= */
@@ -7,10 +7,9 @@
     "use strict";
 
     var root = document.documentElement;
-    root.classList.add("js-enhanced");
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    var mobileQuery = window.matchMedia("(max-width: 1180px)");
+    var mobileQuery = window.matchMedia("(max-width: 760px)");
     var reducedMotion = motionQuery.matches;
 
     function listenMedia(query, handler) {
@@ -34,6 +33,39 @@
 
     listenMedia(motionQuery, function (event) { reducedMotion = event.matches; });
 
+    /* The specimen caption remains available while the two faces change. */
+    var sheet = document.querySelector("[data-specimen]");
+    if (sheet) {
+        var turn = sheet.querySelector(".specimen-toggle");
+        var front = sheet.querySelector("[data-specimen-front]");
+        var verso = document.getElementById(turn.getAttribute("aria-controls"));
+        var caption = sheet.querySelector("[data-specimen-label]");
+        var turning = false;
+        turn.hidden = false;
+        function displayFace(back) {
+            front.hidden = back;
+            verso.hidden = !back;
+            turn.setAttribute("aria-expanded", String(back));
+            turn.textContent = back ? "返回图版" : "翻面";
+            caption.textContent = back ? "Ex libris" : "Cosmos";
+        }
+        turn.addEventListener("click", function () {
+            if (turning) return;
+            var back = turn.getAttribute("aria-expanded") !== "true";
+            if (reducedMotion || !sheet.animate) { displayFace(back); return; }
+            turning = true;
+            var sign = back ? 1 : -1;
+            function position(angle) { return "perspective(850px) rotate(3deg) rotateY(" + angle + "deg)"; }
+            var out = sheet.animate([{ transform: position(0) }, { transform: position(sign * 88) }], { duration: 150, easing: "ease-in" });
+            out.onfinish = function () {
+                displayFace(back);
+                var enter = sheet.animate([{ transform: position(-sign * 88) }, { transform: position(0) }], { duration: reducedMotion ? 0 : 220, easing: "cubic-bezier(.12,.7,.25,1)" });
+                enter.onfinish = enter.oncancel = function () { turning = false; };
+            };
+            out.oncancel = function () { turning = false; };
+        });
+    }
+
     var toastTimer = null;
     function toast(message) {
         var el = document.getElementById("px-toast");
@@ -42,10 +74,9 @@
             el.id = "px-toast";
             el.className = "toast";
             el.setAttribute("aria-hidden", "true");
-            el.innerHTML = '<span class="toast__led" aria-hidden="true"></span><span class="toast__text"></span>';
             document.body.appendChild(el);
         }
-        el.querySelector(".toast__text").textContent = message;
+        el.textContent = message;
         el.hidden = false;
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(function () { el.hidden = true; }, 2200);
@@ -56,14 +87,14 @@
        ------------------------------------------------------------------ */
 
     var themeToggle = document.getElementById("theme-toggle");
-    var THEME_COLORS = { light: "#e8ebdb", dark: "#070b0d" };
-    var MODE_ORDER = ["dark", "light", "system"];
+    var THEME_COLORS = { light: "#f5f1e4", dark: "#122d25" };
+    var MODE_ORDER = ["light", "dark", "system"];
     var MODE_LABELS = {
-        dark: "Theme: night survey (click for daylight)",
-        light: "Theme: daylight survey (click to follow system)",
-        system: "Theme: follow system (click for night survey)"
+        dark: "当前：深色；切换为跟随系统",
+        light: "当前：浅色；切换为深色",
+        system: "当前：跟随系统；切换为浅色"
     };
-    var THEME_NAMES = { dark: "Night survey theme", light: "Daylight survey theme", system: "Following the system theme" };
+    var THEME_NAMES = { dark: "深色模式", light: "浅色模式", system: "跟随系统" };
 
     function currentMode() {
         return root.getAttribute("data-theme-mode") || "system";
@@ -108,37 +139,11 @@
         if (notify) announce(THEME_NAMES[mode] + ".");
     }
 
-    var wipeTimer = null;
-    function switchThemeWithWipe(apply) {
-        var canClip = window.CSS && CSS.supports && CSS.supports("clip-path", "inset(0 0 0 0)");
-        if (reducedMotion || !document.body || !canClip) { apply(); return; }
-        var wipe = document.createElement("div");
-        wipe.className = "wipe";
-        wipe.setAttribute("aria-hidden", "true");
-        document.body.appendChild(wipe);
-        window.requestAnimationFrame(function () {
-            wipe.classList.add("is-run");
-            window.clearTimeout(wipeTimer);
-            wipeTimer = window.setTimeout(function () {
-                apply();
-                wipe.classList.remove("is-run");
-                wipe.classList.add("is-out");
-                window.setTimeout(function () { wipe.remove(); }, 230);
-            }, 200);
-        });
-    }
-
-    var switchingTheme = false;
     if (themeToggle) {
         themeToggle.addEventListener("click", function () {
-            if (switchingTheme) return;
-            switchingTheme = true;
-            window.setTimeout(function () { switchingTheme = false; }, 460);
             var next = MODE_ORDER[(MODE_ORDER.indexOf(currentMode()) + 1) % MODE_ORDER.length];
-            switchThemeWithWipe(function () {
-                persistMode(next);
-                applyMode(next, true);
-            });
+            persistMode(next);
+            applyMode(next, true);
         });
         applyMode(currentMode());
     }
@@ -158,66 +163,23 @@
     });
 
     /* ---------------------------------------------------------------------
-       Masthead, scroll meter, drawer.
+       Mobile navigation drawer.
        ------------------------------------------------------------------ */
 
     var header = document.getElementById("site-header");
-    var scrollFill = document.getElementById("scroll-fill");
     var burger = document.getElementById("nav-burger");
     var drawer = document.getElementById("nav-drawer");
-    var drawerTimer = null;
-    var lastY = window.scrollY;
-    var scrollQueued = false;
-    /* Articles keep the header: the reading bar lives directly under it. */
-    var autoHideHeader = !document.getElementById("reading-progress");
-
-    function updateScrollUI() {
-        scrollQueued = false;
-        var y = window.scrollY;
-        if (header) {
-            header.classList.toggle("is-scrolled", y > 8);
-            if (autoHideHeader && mobileQuery.matches && !header.classList.contains("is-open")) {
-                if (y > 320 && y > lastY + 4) header.classList.add("is-hidden");
-                else if (y < lastY - 4 || y <= 320) header.classList.remove("is-hidden");
-            } else {
-                header.classList.remove("is-hidden");
-            }
-        }
-        if (scrollFill) {
-            var max = document.documentElement.scrollHeight - window.innerHeight;
-            var p = max > 0 ? Math.min(100, (y / max) * 100) : 0;
-            scrollFill.style.setProperty("--p", p.toFixed(1));
-        }
-        lastY = y;
-    }
-
-    function requestScrollUI() {
-        if (scrollQueued) return;
-        scrollQueued = true;
-        window.requestAnimationFrame(updateScrollUI);
-    }
-
-    window.addEventListener("scroll", requestScrollUI, { passive: true });
-    window.addEventListener("resize", requestScrollUI);
-    window.addEventListener("load", requestScrollUI);
-    if ("ResizeObserver" in window) {
-        new ResizeObserver(requestScrollUI).observe(document.body);
-    }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestScrollUI);
-    updateScrollUI();
 
     function setDrawer(open, options) {
         if (!header || !burger || !drawer) return;
         var visible = !!open && mobileQuery.matches;
         var opts = options || {};
-        window.clearTimeout(drawerTimer);
 
         if (visible) {
             drawer.hidden = false;
             header.classList.add("is-open");
-            window.requestAnimationFrame(function () { drawer.classList.add("is-open"); });
             burger.setAttribute("aria-expanded", "true");
-            burger.setAttribute("aria-label", "Close navigation");
+            burger.setAttribute("aria-label", "收起导航");
             if (opts.focus) {
                 var first = drawer.querySelector("a, button");
                 if (first) first.focus();
@@ -225,12 +187,9 @@
         } else {
             var wasOpen = header.classList.contains("is-open");
             header.classList.remove("is-open");
-            drawer.classList.remove("is-open");
             burger.setAttribute("aria-expanded", "false");
-            burger.setAttribute("aria-label", "Open navigation");
-            drawerTimer = window.setTimeout(function () {
-                if (!header.classList.contains("is-open")) drawer.hidden = true;
-            }, reducedMotion ? 0 : 260);
+            burger.setAttribute("aria-label", "展开导航");
+            drawer.hidden = true;
             if (opts.restoreFocus && wasOpen) burger.focus();
         }
     }
@@ -279,8 +238,8 @@
 
     function pagefindUnavailable() {
         if (!searchTarget) return;
-        searchTarget.innerHTML = '<p class="search-unavailable" role="status">Search is temporarily unavailable. ' +
-            '<a href="/archive/">Browse the archive</a>.</p>';
+        searchTarget.innerHTML = '<p class="search-unavailable" role="status">搜索索引暂时不可用。' +
+            '<a href="/archive/">前往文章归档</a>.</p>';
     }
 
     function initPagefind() {
@@ -294,9 +253,7 @@
             document.head.appendChild(css);
         }
 
-        var script = document.createElement("script");
-        script.src = "/pagefind/pagefind-ui.js";
-        script.onload = function () {
+        function mountSearch() {
             if (typeof PagefindUI !== "function") {
                 pagefindState = "failed";
                 pagefindUnavailable();
@@ -309,14 +266,18 @@
                 showSubResults: true,
                 showImages: false,
                 autofocus: true,
-                translations: { placeholder: "Search posts…" }
+                translations: { placeholder: "输入关键词…" }
             });
             window.setTimeout(function () {
                 var input = searchTarget && searchTarget.querySelector("input");
-                if (input) input.setAttribute("aria-label", "Search posts");
+                if (input) input.setAttribute("aria-label", "搜索手记");
                 focusSearchInput();
             }, 60);
-        };
+        }
+        if (typeof PagefindUI === "function") { mountSearch(); return; }
+        var script = document.createElement("script");
+        script.src = "/pagefind/pagefind-ui.js";
+        script.onload = mountSearch;
         script.onerror = function () {
             pagefindState = "failed";
             pagefindUnavailable();
@@ -325,14 +286,13 @@
     }
 
     function openSearch(event) {
-        if (!searchDialog || typeof searchDialog.showModal !== "function") return false;
+        if (!searchDialog || typeof searchDialog.showModal !== "function") return;
         /* Another modal (the lightbox) owns the screen; do not stack on top. */
-        if (document.querySelector("dialog[open]") && !searchDialog.open) return false;
+        if (document.querySelector("dialog[open]") && !searchDialog.open) return;
         if (event) event.preventDefault();
         if (!searchDialog.open) searchDialog.showModal();
         initPagefind();
         focusSearchInput();
-        return true;
     }
 
     if (searchDialog) {
@@ -348,23 +308,7 @@
         });
     }
 
-    if (searchLink) {
-        searchLink.addEventListener("click", function (event) {
-            if (openSearch(event)) return;
-            /* no dialog support: let the link navigate to /search/ */
-        });
-    }
-
-    Array.prototype.forEach.call(document.querySelectorAll("[data-open-search]"), function (button) {
-        button.addEventListener("click", function (event) {
-            if (!openSearch(event)) return;
-        });
-    });
-
-    var isApple = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-search-key]"), function (el) {
-        el.textContent = isApple ? "⌘K" : "Ctrl+K";
-    });
+    if (searchLink) searchLink.addEventListener("click", openSearch);
 
     document.addEventListener("keydown", function (event) {
         var target = event.target;
@@ -377,7 +321,7 @@
     });
 
     /* ---------------------------------------------------------------------
-       Reading progress: 32 segments, plus a gold "cleared" state.
+       Reading progress.
        ------------------------------------------------------------------ */
 
     var progress = document.getElementById("reading-progress");
@@ -392,7 +336,6 @@
             for (var i = 0; i < segments.length; i++) {
                 segments[i].classList.toggle("is-on", i < lit);
             }
-            progress.classList.toggle("is-done", ratio > 0.995 && max > 120);
         };
         var requestProgress = function () {
             if (!ticking) {
@@ -450,39 +393,6 @@
     }
 
     /* ---------------------------------------------------------------------
-       Scroll reveal.
-       ------------------------------------------------------------------ */
-
-    var revealTargets = Array.prototype.slice.call(
-        document.querySelectorAll(".sec, .post-card, .year-block, .tool-card, .page-head")
-    );
-
-    if (revealTargets.length && !reducedMotion && "IntersectionObserver" in window) {
-        revealTargets.forEach(function (el) { el.classList.add("reveal"); });
-        revealTargets.forEach(function (el) {
-            var index = 0;
-            var node = el;
-            while ((node = node.previousElementSibling)) {
-                if (node.classList.contains("reveal")) index += 1;
-            }
-            el.style.setProperty("--i", String(Math.min(index, 5)));
-        });
-
-        var revealer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add("is-in");
-                revealer.unobserve(entry.target);
-            });
-        }, { threshold: 0.04, rootMargin: "0px 0px -40px 0px" });
-
-        revealTargets.forEach(function (el) { revealer.observe(el); });
-        window.setTimeout(function () {
-            revealTargets.forEach(function (el) { el.classList.add("is-in"); });
-        }, 2600);
-    }
-
-    /* ---------------------------------------------------------------------
        Prose: scrollable tables, code labels, copy buttons.
        ------------------------------------------------------------------ */
 
@@ -491,7 +401,7 @@
         var wrapper = document.createElement("div");
         wrapper.className = "table-scroll";
         wrapper.setAttribute("role", "region");
-        wrapper.setAttribute("aria-label", "Scrollable table " + (index + 1));
+        wrapper.setAttribute("aria-label", "可滚动的表格 " + (index + 1));
         wrapper.tabIndex = 0;
         table.parentNode.insertBefore(wrapper, table);
         wrapper.appendChild(table);
@@ -554,7 +464,7 @@
         var button = document.createElement("button");
         button.className = "code-copy";
         button.type = "button";
-        button.setAttribute("aria-label", "Copy code");
+        button.setAttribute("aria-label", "复制代码");
         var copyIcon = '<svg class="ico" aria-hidden="true" style="width:16px;height:16px"><use href="#i-copy"></use></svg>';
         var checkIcon = '<svg class="ico" aria-hidden="true" style="width:16px;height:16px"><use href="#i-check"></use></svg>';
         button.innerHTML = copyIcon;
@@ -562,18 +472,16 @@
 
         var resetTimer = null;
         function showState(state) {
-            button.classList.remove("is-copied", "is-failed", "copied", "failed");
+            button.classList.toggle("is-copied", state === "copied");
             if (state === "copied") {
-                button.classList.add("is-copied", "copied");
-                button.setAttribute("aria-label", "Code copied to clipboard");
+                button.setAttribute("aria-label", "代码已复制");
                 button.innerHTML = checkIcon;
-                announceCopy("Code copied to clipboard");
-                toast("Copied " + (language ? language + " code" : "code") + " to clipboard");
+                announceCopy("代码已复制到剪贴板");
+                toast("已复制" + (language ? " " + language + " " : "") + "代码");
             } else if (state === "failed") {
-                button.classList.add("is-failed", "failed");
-                button.setAttribute("aria-label", "Copy failed — select and copy manually");
-                announceCopy("Copy failed. Select the code and copy it manually.");
-                toast("Copy failed — select the code manually");
+                button.setAttribute("aria-label", "复制失败，请手动选中代码并复制");
+                announceCopy("复制失败，请手动选中代码并复制。");
+                toast("复制失败，请手动选择代码");
             } else {
                 button.setAttribute("aria-label", "Copy code");
                 button.innerHTML = copyIcon;
@@ -643,7 +551,7 @@
                 lightboxCaption.hidden = caption === "";
             }
             if (lightboxCounter) lightboxCounter.textContent = (index + 1) + " / " + gallery.length;
-            lightbox.setAttribute("aria-label", "Image preview " + (index + 1) + " of " + gallery.length);
+            lightbox.setAttribute("aria-label", "图片预览 " + (index + 1) + " / " + gallery.length);
             if (lightboxPrev) lightboxPrev.disabled = index === 0;
             if (lightboxNext) lightboxNext.disabled = index === gallery.length - 1;
         };
@@ -662,7 +570,7 @@
         gallery.forEach(function (img, index) {
             img.tabIndex = 0;
             img.setAttribute("role", "button");
-            img.setAttribute("aria-label", img.alt ? "View image: " + img.alt : "View image");
+            img.setAttribute("aria-label", img.alt ? "查看图片：" + img.alt : "查看图片");
             img.addEventListener("click", function () { openLightbox(index); });
             img.addEventListener("keydown", function (event) {
                 if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
@@ -732,40 +640,7 @@
         });
     }
 
-    /* ---------------------------------------------------------------------
-       Footer clock.
-       ------------------------------------------------------------------ */
-
-    var clock = document.getElementById("footer-clock");
-    if (clock) {
-        var pad = function (n) { return n < 10 ? "0" + n : String(n); };
-        var tickClock = function () {
-            var now = new Date();
-            clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-            clock.setAttribute("title", now.toLocaleString());
-        };
-        tickClock();
-        var clockTimer = window.setInterval(tickClock, 1000);
-        document.addEventListener("visibilitychange", function () {
-            if (document.hidden) {
-                window.clearInterval(clockTimer);
-                clockTimer = null;
-            } else if (!clockTimer) {
-                tickClock();
-                clockTimer = window.setInterval(tickClock, 1000);
-            }
-        });
-    }
-
-    /* ---------------------------------------------------------------------
-       Giscus: only talk to a frame that has actually loaded.
-       ------------------------------------------------------------------ */
-
-    /* ---------------------------------------------------------------------
-       Tag index: filter rows as you type. The toolbar ships hidden, so a
-       blocked script still leaves the full index readable.
-       ------------------------------------------------------------------ */
-
+    /* Filter tag index progressively. */
     var termFilter = document.querySelector("[data-term-filter]");
     if (termFilter) {
         var termToolbar = document.querySelector("[data-term-toolbar]");
@@ -789,8 +664,8 @@
             });
             if (termCount) {
                 termCount.textContent = query
-                    ? shown + " of " + termRows.length + " tags match \u201c" + raw + "\u201d"
-                    : termRows.length + " tags";
+                    ? shown + " / " + termRows.length + " 个标签匹配"
+                    : termRows.length + " 个标签";
             }
             if (termEmpty) termEmpty.hidden = shown !== 0;
         };
@@ -807,7 +682,7 @@
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-search-query]"), function (link) {
         link.addEventListener("click", function (event) {
-            var input = document.querySelector(".pagefind-ui__search-input");
+            var input = document.querySelector("#search .pagefind-ui__search-input");
             if (!input) return;
             event.preventDefault();
             input.value = link.getAttribute("data-search-query") || "";
@@ -819,7 +694,7 @@
         });
     });
 
-        var giscusContainer = document.getElementById("giscus-container");
+    var giscusContainer = document.getElementById("giscus-container");
     if (giscusContainer && "MutationObserver" in window) {
         new MutationObserver(function () {
             var iframe = giscusContainer.querySelector("iframe.giscus-frame");
@@ -843,8 +718,6 @@
     window.addEventListener("pageshow", function (event) {
         if (!event.persisted) return;
         setDrawer(false);
-        lastY = window.scrollY;
-        updateScrollUI();
         window.dispatchEvent(new Event("resize"));
     });
 })();

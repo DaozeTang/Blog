@@ -11,34 +11,9 @@ eleventyComputed:
 eleventyExcludeFromCollections: true
 ---
 
-{% assign firstYear = term.items.first.data.published | date: "%Y" %}
-{% assign lastYear = term.items.last.data.published | date: "%Y" %}
-
-<header class="page-head page-head--split">
-    <div class="page-head__main">
-        <h1 class="page-head__title"><span style="color: var(--accent)">#</span>{{ term.name }}<span style="color: var(--accent)">.</span></h1>
-        <p class="page-head__sub">Every post filed under this tag, newest first.</p>
-        <ul class="page-head__meta">
-            <li><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-file"></use></svg>{{ term.items.size }} post{% if term.items.size > 1 %}s{% endif %}</span></li>
-            <li><a class="chip" href="/tags/">All tags<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>
-            <li><a class="chip" href="/archive/">Archive<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>
-        </ul>
-    </div>
-
-    <aside class="page-head__aside" aria-label="Tag summary">
-        <div class="stamp">
-            <p class="stamp__head"><span class="led" aria-hidden="true"></span>Tag sheet<span class="stamp__tag">#</span></p>
-            <p class="stamp__value">{{ term.items.size }}<span class="stamp__unit">posts</span></p>
-            <dl class="stamp__rows">
-                <div><dt>Span</dt><dd>{% if firstYear == lastYear %}{{ firstYear }}{% else %}{{ lastYear }}&ndash;{{ firstYear }}{% endif %}</dd></div>
-                <div><dt>All tags</dt><dd>{{ collections.tagList.size }}</dd></div>
-            </dl>
-        </div>
-    </aside>
+<header class="page-opening">
+<h1>#{{ term.name | escape }} <i lang="en">Tag</i></h1>
+<p>共 {{ term.items.size }} 篇手记，最近更新的文章在前。</p>
 </header>
-
-<section class="sec post-feed" aria-labelledby="posts-title">
-    <h2 class="visually-hidden" id="posts-title">Posts tagged #{{ term.name }}</h2>
-    {% assign posts = term.items %}
-    {% include "post-list" %}
-</section>
+<div class="opening-links"><a class="text-link" href="/tags/">全部标签 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/archive/">归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+<section aria-label="文章列表"><h2 class="visually-hidden">文章列表</h2>{% assign posts = term.items %}{% include "post-list" %}</section>

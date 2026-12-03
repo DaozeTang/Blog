@@ -1,115 +1,18 @@
 ---
 layout: base.liquid
-title: Tools
+title: 小工具
 navTitle: Tools
 permalink: /tools/
 description: 我构建并部署的在线小工具合集。
 ---
 
-<header class="page-head page-head--split">
-    <div class="page-head__main">
-        <h1 class="page-head__title">Tools<span style="color: var(--accent)">.</span></h1>
-        <p class="page-head__sub">小工具，单文件，零依赖。数据只留在你自己的设备上 —— 插卡即用，拔卡即走。</p>
-        <ul class="page-head__meta">
-            <li><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-floppy"></use></svg>{{ tools.size }} tool{% if tools.size != 1 %}s{% endif %}</span></li>
-            <li><span class="chip chip--soft"><svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>No network requests</span></li>
-        </ul>
-    </div>
-
-    <aside class="page-head__aside" aria-label="Cartridge bay at a glance">
-        <div class="stamp">
-            <p class="stamp__head"><span class="led led--gold" aria-hidden="true"></span>Cartridge bay<span class="stamp__tag">local</span></p>
-            <p class="stamp__value">{{ tools.size }}<span class="stamp__unit">tools</span></p>
-            <dl class="stamp__rows">
-                <div><dt>Files</dt><dd>{{ tools.size }}</dd></div>
-                <div><dt>Network</dt><dd>0 requests</dd></div>
-            </dl>
-        </div>
-    </aside>
+<header class="page-opening">
+<h1>小工具 <i lang="en">Tools</i></h1>
+<p>我写的一些小工具。打开浏览器就能用，数据留在自己的设备上。</p>
 </header>
-
-<section class="sec" aria-labelledby="disks-title">
-    <header class="sec-head">
-        <span class="sec-head__no" aria-hidden="true">01</span>
-        <h2 class="sec-head__title" id="disks-title">Insert disk<span class="sec-head__dot">.</span></h2>
-        <span class="sec-head__rule" aria-hidden="true"></span>
-        <div class="sec-head__aside">
-            <span class="chip">{{ tools.size }} cartridge{% if tools.size != 1 %}s{% endif %}</span>
-        </div>
-    </header>
-
-    <ul class="tool-grid">
-        {% for tool in tools %}
-        <li class="tool-card px-hover{% if tool.status == 'archived' %} is-archived{% endif %}">
-            <span class="card-fx" aria-hidden="true"></span>
-            <div class="tool-card__bar">
-                <span class="tool-card__cart">Drawer{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-                <span class="tool-card__state{% if tool.status %} is-{{ tool.status }}{% endif %}">
-                    <span class="led" aria-hidden="true"></span>{% if tool.status %}{{ tool.status }}{% else %}Ready{% endif %}
-                </span>
-            </div>
-
-            <div class="tool-card__head">
-                <span class="tool-card__disk" aria-hidden="true">
-                    <svg class="ico"><use href="#i-floppy"></use></svg>
-                </span>
-                <div>
-                    <h3 class="tool-card__title">
-                        <a href="{{ tool.url }}" target="_blank" rel="noopener">{{ tool.name }}<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-                    </h3>
-                    <p class="tool-card__tagline">{{ tool.tagline }}</p>
-                </div>
-            </div>
-
-            {% if tool.description %}
-            <p class="tool-card__desc">{{ tool.description }}</p>
-            {% endif %}
-
-            {% if tool.tech %}
-            <ul class="tool-card__tech">
-                {% for t in tool.tech %}
-                <li class="chip">{{ t }}</li>
-                {% endfor %}
-            </ul>
-            {% endif %}
-
-            <div class="tool-card__actions">
-                <a class="btn btn--sm btn--accent" href="{{ tool.url }}" target="_blank" rel="noopener">
-                    <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg>Launch
-                </a>
-                {% if tool.repo %}
-                <a class="btn btn--sm" href="{{ tool.repo }}" target="_blank" rel="noopener">
-                    <svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>Source
-                </a>
-                {% endif %}
-            </div>
-        </li>
-        {% endfor %}
-    </ul>
-</section>
-
-<section class="sec" aria-labelledby="notes-title">
-    <header class="sec-head">
-        <span class="sec-head__no" aria-hidden="true">02</span>
-        <h2 class="sec-head__title" id="notes-title">Operating notes<span class="sec-head__dot">.</span></h2>
-        <span class="sec-head__rule" aria-hidden="true"></span>
-    </header>
-
-    <ul class="note-grid">
-        <li class="note">
-            <span class="note__top"><span class="note__no" aria-hidden="true">01</span><span class="note__ico" aria-hidden="true"><svg class="ico"><use href="#i-file"></use></svg></span></span>
-            <h3 class="note__title">Single file</h3>
-            <p class="note__text">每个工具都是一个独立的 HTML 文件，不需要安装，也不拉取外部依赖。</p>
-        </li>
-        <li class="note">
-            <span class="note__top"><span class="note__no" aria-hidden="true">02</span><span class="note__ico" aria-hidden="true"><svg class="ico"><use href="#i-lock"></use></svg></span></span>
-            <h3 class="note__title">Local first</h3>
-            <p class="note__text">数据保存在浏览器本地，页面不发起网络请求，内容不会离开你的设备。</p>
-        </li>
-        <li class="note">
-            <span class="note__top"><span class="note__no" aria-hidden="true">03</span><span class="note__ico" aria-hidden="true"><svg class="ico"><use href="#i-floppy"></use></svg></span></span>
-            <h3 class="note__title">Plug and play</h3>
-            <p class="note__text">打开即用，关掉即走；清空站点数据，就等于拔掉了这张卡带。</p>
-        </li>
-    </ul>
-</section>
+<ol class="tool-list">
+{% for tool in tools %}
+<li><article class="tool-entry"><div class="tool-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div><div><h2><a href="{{ tool.url }}">{{ tool.name }}</a></h2><p class="tool-tagline">{{ tool.tagline }}</p><p>{{ tool.description }}</p>
+{% if tool.tech %}<ul class="tech">{% for t in tool.tech %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+<div class="tool-actions"><a class="button" href="{{ tool.url }}" target="_blank" rel="noopener">打开工具 <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% if tool.repo %}<a class="text-link" href="{{ tool.repo }}" target="_blank" rel="noopener">查看源码 <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}</div></div></article></li>
+{% endfor %}</ol>

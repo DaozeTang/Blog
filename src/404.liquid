@@ -1,43 +1,9 @@
 ---
-layout: prompt.liquid
-title: 404 - Page Not Found
+layout: base.liquid
+title: 未找到页面
 permalink: /404.html
 eleventyExcludeFromCollections: true
 noindex: true
 ---
-<div class="prompt panel">
-    <div class="prompt__hud">
-        <span class="led led--coral led--blink" aria-hidden="true"></span>
-        <span>CH.404</span>
-        <span class="prompt__hud-c">Detection failed</span>
-        <span class="prompt__hud-r">No signal</span>
-    </div>
 
-    <div class="prompt__screen">
-        <span class="prompt__grid" aria-hidden="true"></span>
-        <div class="prompt__target">
-            <span class="prompt__tag">No target</span>
-            <h1 class="prompt__code">404<span>.</span></h1>
-            <p class="prompt__coords">x &mdash;&mdash;&mdash; &nbsp; y &mdash;&mdash;&mdash; &nbsp; conf 0.00</p>
-        </div>
-        <p class="prompt__foot">Scan 0000 &middot; threshold 0.05 &middot; frame 0000</p>
-    </div>
-
-    <div class="prompt__copy">
-        <p class="prompt__text">The requested page could not be found &mdash; it may have moved, or never existed.</p>
-        <p class="prompt__log">&gt; GET /this/page HTTP/1.1<br>&gt; 404 &mdash; nothing here but static</p>
-    </div>
-
-    <div class="prompt__actions">
-        <a class="btn btn--accent" href="/"><svg class="ico" aria-hidden="true"><use href="#i-home"></use></svg>Back to the blog</a>
-        <a class="btn" href="/archive/"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg>Archive</a>
-    </div>
-
-    <nav class="prompt__links" aria-label="Site sections">
-        <a href="/">Posts</a>
-        <a href="/tags/">Tags</a>
-        <a href="/categories/">Categories</a>
-        <a href="/tools/">Tools</a>
-        <a href="https://dztang.net/">Homepage</a>
-    </nav>
-</div>
+<section class="missing"><div><h1>404 <i>未找到</i></h1><p>这一页可能已经搬走，或从未收录在手记中。</p><div class="opening-links"><a class="button" href="/">回到手记 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/archive/">查找归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></div><img alt="" src="/assets/field/fern.svg" width="320" height="450"></section>

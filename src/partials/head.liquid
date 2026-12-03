@@ -1,11 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="{% if description %}{{ description | strip_html | strip_newlines | truncatewords: 40 }}{% else %}{{ site.description }}{% endif %}">
+<meta name="description" content="{% if description %}{{ description | strip_html | strip_newlines | truncatewords: 40 | escape }}{% else %}{{ site.description }}{% endif %}">
 <meta name="keywords" content="{{ site.keywords }}">
 <meta name="author" content="{{ site.author.name }}">
 {% if noindex %}<meta name="robots" content="noindex">{% endif %}
-<title>{% if title %}{{ title }} - {% endif %}{{ site.title }}</title>
+<title>{% if title %}{{ title | escape }} - {% endif %}{{ site.title }}</title>
 
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -15,20 +15,20 @@
 
 <meta property="og:type" content="{% if ogType %}{{ ogType }}{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{% if title %}{{ title }} - {% endif %}{{ site.title }}">
-<meta property="og:description" content="{% if description %}{{ description | strip_html | strip_newlines | truncatewords: 40 }}{% else %}{{ site.description }}{% endif %}">
+<meta property="og:title" content="{% if title %}{{ title | escape }} - {% endif %}{{ site.title }}">
+<meta property="og:description" content="{% if description %}{{ description | strip_html | strip_newlines | truncatewords: 40 | escape }}{% else %}{{ site.description }}{% endif %}">
 <meta property="og:url" content="{{ page.url | encodeUri | prepend: site.url }}">
 <meta property="og:image" content="{{ site.url }}/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixel-art blog cover">
+<meta property="og:image:alt" content="技术手记 · Field Notes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" id="meta-theme-color" content="#070b0d">
+<meta name="theme-color" id="meta-theme-color" content="#f5f1e4">
 
 <script>
     (function () {
         document.documentElement.classList.add("has-js");
-        var mode = "dark";
+        var mode = "light";
         try {
             var match = document.cookie.match(/(?:^|;\s*)dzt_theme=(light|dark|system)(?:;|$)/);
             var stored = match ? match[1] : localStorage.getItem("theme");
@@ -41,10 +41,9 @@
         root.setAttribute("data-theme", theme);
         root.setAttribute("data-theme-mode", mode);
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#070b0d" : "#e8ebdb");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#122d25" : "#f5f1e4");
     })();
 </script>
 
-<link rel="preload" href="/assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles/site.css">
 {% if headExtra %}{{ headExtra }}{% endif %}

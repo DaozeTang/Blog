@@ -232,10 +232,11 @@ module.exports = function (eleventyConfig) {
         if (headings.length === 0) return "";
         const minLevel = Math.min(...headings.map((h) => h.level));
         return headings
-            .map(
-                (h) =>
-                    `<li class="toc__item toc__item--${h.level - minLevel + 1}"><a class="toc__link" href="#${encodeURI(h.id)}">${h.text}</a></li>`
-            )
+            .map((h) => {
+                const depth = h.level - minLevel + 1;
+                const indentClass = depth > 1 ? ` class="toc__item--${depth}"` : "";
+                return `<li${indentClass}><a class="toc__link" href="#${encodeURI(h.id)}">${h.text}</a></li>`;
+            })
             .join("\n");
     });
 

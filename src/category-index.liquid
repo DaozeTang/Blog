@@ -1,66 +1,15 @@
 ---
 layout: base.liquid
-title: Categories
+title: 文章分类
 navTitle: Archive
 permalink: /categories/
 eleventyExcludeFromCollections: true
 description: Every category in the blog archive with its post count and latest entry.
 ---
 
-{% assign maxCat = collections.categories.first.items.size %}
-
-<header class="page-head page-head--split">
-    <div class="page-head__main">
-        <h1 class="page-head__title">Categories<span style="color: var(--accent)">.</span></h1>
-        <p class="page-head__sub">The archive is filed under a handful of broad categories. Each one collects every post
-            that belongs to it, newest first.</p>
-        <ul class="page-head__meta">
-            <li><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg>{{ collections.categories.size }} categories</span></li>
-            <li><a class="chip" href="/archive/"><svg class="ico" aria-hidden="true"><use href="#i-archive"></use></svg>Archive</a></li>
-            <li><a class="chip" href="/tags/"><svg class="ico" aria-hidden="true"><use href="#i-tag"></use></svg>Tags</a></li>
-        </ul>
-    </div>
-
-    <aside class="page-head__aside" aria-label="Categories at a glance">
-        <div class="stamp">
-            <p class="stamp__head"><span class="led" aria-hidden="true"></span>Drawers<span class="stamp__tag">{{ collections.posts.size }} posts</span></p>
-            <p class="stamp__value">{{ collections.categories.size }}<span class="stamp__unit">categories</span></p>
-            <dl class="stamp__rows">
-                <div><dt>Largest</dt><dd>{{ collections.categories.first.name }}</dd></div>
-                <div><dt>Tags</dt><dd>{{ collections.tagList.size }}</dd></div>
-            </dl>
-        </div>
-    </aside>
+<header class="page-opening">
+<h1>文章分类 <i lang="en">Subjects</i></h1>
+<p>按主题浏览 {{ collections.posts.size }} 篇技术手记。</p>
 </header>
-
-<section class="sec" aria-labelledby="cat-index-title">
-    <header class="sec-head">
-        <span class="sec-head__no" aria-hidden="true">01</span>
-        <h2 class="sec-head__title" id="cat-index-title">All categories<span class="sec-head__dot">.</span></h2>
-        <span class="sec-head__rule" aria-hidden="true"></span>
-        <div class="sec-head__aside">
-            <span class="chip">{{ collections.categories.size }} entries</span>
-        </div>
-    </header>
-
-    <div class="cat-index">
-        {% assign catNo = 0 %}
-        {% for term in collections.categories %}
-        {% assign catNo = catNo | plus: 1 %}
-        <a class="cat-card px-hover" href="/categories/{{ term.slug }}/">
-            <span class="card-fx" aria-hidden="true"></span>
-            <span class="cat-card__no" aria-hidden="true">{% if catNo < 10 %}0{% endif %}{{ catNo }}</span>
-            <span class="cat-card__body">
-                <span class="cat-card__name">{{ term.name }}</span>
-                <span class="cat-card__latest">
-                    <span class="cat-card__label">Latest</span>
-                    {{ term.items.first.data.title }}
-                </span>
-            </span>
-            <span class="cat-card__bar" aria-hidden="true"><i style="--p: {{ term.items.size | times: 100 | divided_by: maxCat }}%"></i></span>
-            <span class="cat-card__count"><b>{{ term.items.size }}</b> post{% if term.items.size > 1 %}s{% endif %}</span>
-            <span class="cat-card__go" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-        {% endfor %}
-    </div>
-</section>
+<div class="opening-links"><a class="text-link" href="/archive/">按年归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/tags/">标签索引 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+<ul class="subject-list">{% for term in collections.categories %}<li><a href="/categories/{{ term.slug }}/"><h2>{{ term.name }}</h2><span>最近一篇 · {{ term.items.first.data.title | escape }}</span><small>{{ term.items.size }} 篇</small><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>{% endfor %}</ul>

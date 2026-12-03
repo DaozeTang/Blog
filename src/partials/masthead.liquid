@@ -1,62 +1,29 @@
-<header class="masthead" id="site-header">
-    <div class="shell masthead__inner">
-        <a class="brand" href="/" aria-label="{{ site.author.name }} — blog home">
-            <span class="brand__mark" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><use href="#i-prompt"></use></svg>
-            </span>
-            <span class="brand__text">DZT<span class="brand__dot">.</span></span>
-            <span class="brand__tag">LOG</span>
-        </a>
-
-        <nav class="nav" id="site-nav" aria-label="Main navigation">
-            {% for item in navigation.pages %}
-            <a class="nav__link {% if item.name == navTitle %}is-active{% endif %}" href="{{ item.url }}"{% if item.name == navTitle %} aria-current="page"{% endif %}>{{ item.name }}</a>
-            {% endfor %}
-            {% for item in navigation.external %}
-            <a class="nav__link nav__ext" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-            {% endfor %}
-        </nav>
-
-        <div class="masthead__tools">
-            <a class="iconbtn" href="/search/" id="nav-search-btn" aria-label="Search posts" title="Search posts (press /)" aria-haspopup="dialog" aria-keyshortcuts="/">
-                <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
-            </a>
-            <button class="iconbtn" type="button" id="theme-toggle" aria-label="Change color theme">
-                <svg class="ico" aria-hidden="true">
-                    <use class="theme-icon theme-icon--light" href="#i-sun"></use>
-                    <use class="theme-icon theme-icon--dark" href="#i-moon"></use>
-                    <use class="theme-icon theme-icon--system" href="#i-monitor"></use>
-                </svg>
-            </button>
-            <button class="iconbtn nav-burger" type="button" id="nav-burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-drawer">
-                <svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg>
-            </button>
-        </div>
-    </div>
-
-    <div class="scrollline" aria-hidden="true"><span class="scrollline__fill" id="scroll-fill"></span></div>
-
-    <div class="nav-drawer" id="nav-drawer" hidden>
-        <div class="shell nav-drawer__inner">
-            {% for item in navigation.pages %}
-            <a class="nav__link {% if item.name == navTitle %}is-active{% endif %}" href="{{ item.url }}">{{ item.name }}</a>
-            {% endfor %}
-            {% for item in navigation.external %}
-            <a class="nav__link nav__ext" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-            {% endfor %}
-        </div>
-    </div>
+<header class="site-header" id="site-header">
+<div class="shell header-inner">
+<a class="wordmark" href="/" aria-label="Daoze Tang，技术手记首页"><span class="imprint"><svg class="ico" aria-hidden="true"><use href="#i-leaf"></use></svg></span><span>Daoze Tang</span></a>
+<nav class="desktop-nav" aria-label="主导航">
+{% for item in navigation.pages %}
+<a class="nav-link{% if item.name == navTitle %} active{% endif %}" href="{{ item.url }}"{% if item.name == navTitle %} aria-current="{% if item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ item.label }}</a>
+{% endfor %}
+{% for item in navigation.external %}
+<a class="nav-link" href="{{ item.url }}">{{ item.label }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
+{% endfor %}
+</nav>
+<div class="header-actions">
+<a class="icon-button" id="nav-search-btn" href="/search/" aria-label="搜索手记" aria-haspopup="dialog" aria-keyshortcuts="/"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></a>
+<button class="icon-button" id="theme-toggle" type="button" aria-label="切换配色"><svg class="ico" aria-hidden="true"><use class="theme-icon theme-icon--light" href="#i-sun"></use><use class="theme-icon theme-icon--dark" href="#i-moon"></use><use class="theme-icon theme-icon--system" href="#i-monitor"></use></svg></button>
+<button class="icon-button nav-burger" id="nav-burger" type="button" aria-label="展开导航" aria-controls="nav-drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+</div></div>
+<nav class="nav-drawer" id="nav-drawer" hidden aria-label="移动导航"><div class="shell drawer-inner">
+{% for item in navigation.pages %}
+<a class="nav-link{% if item.name == navTitle %} active{% endif %}" href="{{ item.url }}"{% if item.name == navTitle %} aria-current="{% if item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ item.label }}</a>
+{% endfor %}
+{% for item in navigation.external %}
+<a class="nav-link" href="{{ item.url }}">{{ item.label }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
+{% endfor %}
+</div></nav>
 </header>
-
-<dialog class="search-dialog" id="search-dialog" aria-label="Search posts">
-    <div class="dialog__head">
-        <span><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>Search the archive</span>
-        <button class="dialog__close" type="button" data-dialog-close aria-label="Close search">&times;</button>
-    </div>
-    <div class="dialog__body">
-        <div class="pagefind-box" id="navbar-search">
-            <p class="search-unavailable" role="status">Loading search index&hellip;</p>
-        </div>
-        <p class="search-hint">Esc to close &middot; <a href="/search/">open full search page</a></p>
-    </div>
+<dialog id="search-dialog" aria-labelledby="search-dialog-title">
+<div class="dialog__head"><h2 id="search-dialog-title">搜索手记</h2><button class="dialog__close" type="button" data-dialog-close aria-label="关闭搜索">×</button></div>
+<div class="dialog__body"><div id="navbar-search" class="pagefind-box"><p role="status">正在载入搜索索引…</p></div><p class="search-hint"><kbd>Esc</kbd> 关闭 · <a href="/search/">前往搜索页</a></p></div>
 </dialog>

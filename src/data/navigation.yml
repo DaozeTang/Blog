@@ -1,11 +1,13 @@
 pages:
 - name: Posts
+  label: 手记
   url: /
 - name: Archive
+  label: 归档
   url: /archive/
 - name: Tools
+  label: 工具
   url: /tools/
-
 external:
-- name: Homepage
+- label: 个人主页
   url: https://dztang.net/

@@ -1,95 +1,33 @@
 ---
 layout: base.liquid
 navTitle: Posts
-showScene: true
 permalink: "{% if pagination.pageNumber == 0 %}/{% else %}/{{ pagination.pageNumber | plus: 1 }}/{% endif %}"
 eleventyExcludeFromCollections: true
 ---
 
 {% if pagination.pageNumber == 0 %}
-<section class="cover">
-    <div class="cover__main">
-        <h1 class="cover__title">Field Notes<span class="cover__dot">.</span></h1>
-        <p class="cover__lede">Technical notes on deep learning, computer vision, Linux ops, and the occasional
-            rabbit hole &mdash; written down so I only have to debug things once.</p>
-        <a class="cover__search" href="/search/" data-open-search aria-keyshortcuts="/">
-            <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
-            <span>Search the archive</span>
-            <kbd aria-hidden="true">/</kbd>
-        </a>
-        <ul class="cover__meta" aria-label="Browse the archive">
-            <li><a class="cover__tag" href="/archive/">Posts <span class="cover__tag-v">{{ collections.posts.size }}</span></a></li>
-            <li><a class="cover__tag" href="/archive/#categories">Categories <span class="cover__tag-v">{{ collections.categories.size }}</span></a></li>
-            <li><a class="cover__tag" href="/archive/#tags">Tags <span class="cover__tag-v">{{ collections.tagList.size }}</span></a></li>
-        </ul>
-    </div>
-
-    <figure class="cover__side">
-        <div class="plate js-plate cover__plate">
-            <canvas class="plate__canvas" data-scene="station" role="img" aria-label="False-colour aerial view of a field station at night: a lab building with lit skylights, a dish antenna, a solar array and a cat on the gravel"></canvas>
-            <span class="plate__frame" aria-hidden="true"></span>
-            <div class="plate__bar" aria-hidden="true">
-                <span class="plate__rec"><span class="led"></span>Live</span>
-                <span class="plate__seg">station 01 &middot; night</span>
-                <span class="plate__seg">RGB &middot; 8 fps</span>
-                <span class="plate__seg plate__seg--right" data-readout></span>
-            </div>
-            <div class="plate__foot" aria-hidden="true">
-                <span class="plate__scale">0 &mdash; 20 m</span>
-                <span>frame 0001</span>
-                <span class="plate__north">N &uarr;</span>
-            </div>
-        </div>
-        <figcaption class="px-caption cover__fig">Field station 01 &middot; live object detection</figcaption>
-    </figure>
+<section class="cover" aria-labelledby="cover-title"><div class="shell cover-grid">
+<div class="cover-text"><h1 id="cover-title">技术手记<span lang="en">Field Notes</span></h1>
+<p>我是 Daoze Tang。在这里记下计算机视觉、Linux 运维和日常折腾中遇到的问题，以及最后奏效的解法。</p>
+<div class="cover-actions"><a class="button button-straw" href="#feed-title">翻阅手记 <svg class="ico" aria-hidden="true"><use href="#i-chev-down"></use></svg></a><a class="cover-archive" href="/archive/">文章归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></div>
+<figure class="specimen" data-specimen>
+  <figcaption><span class="specimen-number">Fig. 02</span><i lang="en" data-specimen-label>Cosmos</i><button class="specimen-toggle" type="button" aria-expanded="false" aria-controls="specimen-bookplate" hidden>翻面</button></figcaption>
+  <img data-specimen-front src="/assets/field/bloom.svg" alt="" fetchpriority="high" width="480" height="590">
+  <div id="specimen-bookplate" class="bookplate" hidden>
+    <div class="bookplate-owner">Daoze Tang</div>
+    <nav aria-label="按主题阅读">{% for term in collections.categories limit: 2 %}<a href="/categories/{{ term.slug }}/">{{ term.name }} <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endfor %}</nav>
+  </div>
+</figure>
+</div></section>
+{% else %}
+<header class="page-opening"><h1>手记 <i>第 {{ pagination.pageNumber | plus: 1 }} 页</i></h1></header>
+{% endif %}
+<div class="journal-grid"><section aria-labelledby="feed-title">
+<div class="section-title"><h2 id="feed-title">近期手记 <em lang="en">Entries</em></h2><a class="rss-link" href="/rss.xml" aria-label="RSS 订阅"><svg class="ico" aria-hidden="true"><use href="#i-rss"></use></svg> RSS</a></div>
+{% include "post-list" %}
+{% include "pagination" %}
 </section>
-{% endif %}
-
-{% if pagination.pageNumber > 0 %}
-<h1 class="visually-hidden">Blog &mdash; page {{ pagination.pageNumber | plus: 1 }}</h1>
-{% endif %}
-
-<div class="split">
-    <section class="sec" aria-labelledby="feed-title">
-        <header class="sec-head">
-            <h2 class="sec-head__title" id="feed-title">{% if pagination.pageNumber == 0 %}Latest posts{% else %}More posts{% endif %}<span class="sec-head__dot">.</span></h2>
-            <span class="sec-head__rule" aria-hidden="true"></span>
-            <div class="sec-head__aside">
-                <a class="chip" href="/archive/">Archive<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-            </div>
-        </header>
-
-        {% include "post-list" %}
-        {% include "pagination" %}
-    </section>
-
-    <aside class="rail" aria-label="Browse the blog">
-        <div class="panel rail__panel">
-            <p class="rail__label">Categories</p>
-            <ul class="rail__list">
-                {% for term in collections.categories %}
-                <li><a class="rail__link" href="/categories/{{ term.slug }}/"><span>{{ term.name }}</span><span class="rail__count">{{ term.items.size }}</span></a></li>
-                {% endfor %}
-            </ul>
-        </div>
-
-        <div class="panel rail__panel">
-            <p class="rail__label">Top tags</p>
-            <div class="tag-cloud">
-                {% for term in collections.tagList limit: 12 %}
-                <a class="chip" href="/tags/{{ term.slug }}/"><span class="chip__hash">#</span>{{ term.name }}</a>
-                {% endfor %}
-                <a class="chip chip--soft" href="/archive/#tags">all tags</a>
-            </div>
-        </div>
-
-        <div class="panel rail__panel">
-            <p class="rail__label">Subscribe</p>
-            <div class="stack stack--tight">
-                <a class="btn btn--sm btn--accent" href="/rss.xml"><svg class="ico" aria-hidden="true"><use href="#i-rss"></use></svg>RSS feed</a>
-                <a class="btn btn--sm" href="/sitemap.xml"><svg class="ico" aria-hidden="true"><use href="#i-grid"></use></svg>Sitemap</a>
-                <a class="btn btn--sm" href="/tools/"><svg class="ico" aria-hidden="true"><use href="#i-floppy"></use></svg>Tools</a>
-            </div>
-        </div>
-    </aside>
-</div>
+<aside class="directory" aria-label="浏览手记">
+<div class="dir-label"><h2>分类索引</h2><i lang="en">Index</i></div>
+<ul>{% for term in collections.categories %}<li><a href="/categories/{{ term.slug }}/"><span>{{ term.name }}</span><small>{{ term.items.size }}</small></a></li>{% endfor %}</ul>
+<div class="dir-bottom"><a class="text-link" href="/tags/">全部标签 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/search/">搜索手记 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></aside></div>

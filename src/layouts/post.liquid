@@ -1,29 +1,32 @@
 ---
 layout: base.liquid
 ogType: article
+navTitle: Posts
 ---
 {% capture tocHtml %}{{ content | tocList }}{% endcapture %}
-<article class="post{% if tocHtml == '' %} post--no-toc{% endif %}" data-pagefind-body>
+<article data-pagefind-body>
     <div class="progress" id="reading-progress" aria-hidden="true">
         {% for i in (1..32) %}<span class="progress__seg"></span>{% endfor %}
     </div>
 
     <header class="post-head">
+        <nav class="post-path" data-pagefind-ignore aria-label="手记路径"><a href="/">技术手记</a> <span>/</span>
         {% if category and category != "" %}
-        <a class="cls post-head__cat" href="/categories/{{ category | ghSlug }}/">{{ category }}</a>
+        <a href="/categories/{{ category | ghSlug }}/">{{ category }}</a>
         {% endif %}
 
+        </nav>
         <h1 class="post-title">{{ title }}</h1>
 
         <ul class="post-meta" data-pagefind-ignore>
-            <li><span class="post-meta__k">Date</span><time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time></li>
+            <li><span class="post-meta__k">发布</span><time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time></li>
             {% if updated %}
-            <li><span class="post-meta__k">Updated</span><span>{{ updated | readableDate }}</span></li>
+            <li><span class="post-meta__k">更新</span><span>{{ updated | readableDate }}</span></li>
             {% endif %}
-            <li><span class="post-meta__k">Read</span><span>{{ content | readingTime }}</span></li>
-            <li><span class="post-meta__k">Len</span><span>{{ content | wordCount }} chars</span></li>
+            <li><span class="post-meta__k">阅读</span><span>{{ content | readingTime | replace: " min read", " 分钟" }}</span></li>
+            <li><span class="post-meta__k">篇幅</span><span>{{ content | wordCount }} 字</span></li>
             {% if pinned %}
-            <li class="post-meta__pin"><span class="led led--gold" aria-hidden="true"></span>Pinned</li>
+            <li class="post-meta__pin">置顶</li>
             {% endif %}
         </ul>
 
@@ -38,9 +41,9 @@ ogType: article
 
     <div class="post-body{% if tocHtml == '' %} no-toc{% endif %}">
         {% if tocHtml != '' %}
-        <aside class="post-toc" aria-label="Table of contents" data-pagefind-ignore>
-            <nav class="toc post-toc__panel">
-                <p class="toc__label"><span>Contents</span><span class="toc__label-mark" aria-hidden="true">Nav</span></p>
+        <aside class="post-toc" aria-label="文章目录" data-pagefind-ignore>
+            <nav class="toc">
+                <p class="toc__label"><span>目录</span><span class="toc__label-mark" aria-hidden="true">Contents</span></p>
                 <ol class="toc__list" id="toc-list">
                     {{ tocHtml }}
                 </ol>
@@ -58,27 +61,27 @@ ogType: article
         {% assign newerPost = collections.posts | getPreviousCollectionItem %}
         {% assign olderPost = collections.posts | getNextCollectionItem %}
         {% if newerPost or olderPost %}
-        <nav class="post-nav" aria-label="Adjacent posts">
+        <nav class="post-nav" aria-label="相邻手记">
             {% if newerPost %}
             <a class="post-nav__card" href="{{ newerPost.url }}">
-                <span class="post-nav__label"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Newer</span>
+                <span class="post-nav__label"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>较新一篇</span>
                 <span class="post-nav__title">{{ newerPost.data.title }}</span>
             </a>
             {% else %}
-            <a class="post-nav__card post-nav__card--empty" href="/">
-                <span class="post-nav__label"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Index</span>
-                <span class="post-nav__title">All posts</span>
+            <a class="post-nav__card" href="/">
+                <span class="post-nav__label"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>目录</span>
+                <span class="post-nav__title">全部手记</span>
             </a>
             {% endif %}
             {% if olderPost %}
             <a class="post-nav__card post-nav--next" href="{{ olderPost.url }}">
-                <span class="post-nav__label">Older<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                <span class="post-nav__label">较早一篇<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
                 <span class="post-nav__title">{{ olderPost.data.title }}</span>
             </a>
             {% else %}
-            <a class="post-nav__card post-nav__card--empty" href="/">
-                <span class="post-nav__label">Index<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-                <span class="post-nav__title">All posts</span>
+            <a class="post-nav__card" href="/">
+                <span class="post-nav__label">目录<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                <span class="post-nav__title">全部手记</span>
             </a>
             {% endif %}
         </nav>
@@ -87,15 +90,10 @@ ogType: article
 </article>
 
 <section class="comments" id="comments" data-pagefind-ignore>
-    <header class="sec-head">
-        <span class="sec-head__no" aria-hidden="true">02</span>
-        <h2 class="sec-head__title">Comments<span class="sec-head__dot">.</span></h2>
-        <span class="sec-head__rule" aria-hidden="true"></span>
-        <div class="sec-head__aside">
-            <span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-comment"></use></svg>via GitHub</span>
-        </div>
+    <header class="section-title">
+        <h2>读者留言 <i lang="en">Comments</i></h2><span>via GitHub</span>
     </header>
-    <div class="panel panel--flat comments__body">
+    <div class="comments__body">
         <div id="giscus-container"></div>
     </div>
     <script>
@@ -127,19 +125,19 @@ ogType: article
     </script>
 </section>
 
-<dialog class="lightbox" id="lightbox" aria-label="Image preview">
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
     <div class="dialog__head">
-        <span><svg class="ico" aria-hidden="true"><use href="#i-image"></use></svg>Image preview</span>
+        <span><svg class="ico" aria-hidden="true"><use href="#i-image"></use></svg>图片预览</span>
         <div class="lightbox__nav">
-            <button class="lightbox__step" type="button" data-lightbox-prev aria-label="Previous image">
+            <button class="lightbox__step" type="button" data-lightbox-prev aria-label="上一张图片">
                 <svg class="ico" aria-hidden="true"><use href="#i-chev-left"></use></svg>
             </button>
             <span class="lightbox__counter" id="lightbox-counter" aria-hidden="true">1 / 1</span>
-            <button class="lightbox__step" type="button" data-lightbox-next aria-label="Next image">
+            <button class="lightbox__step" type="button" data-lightbox-next aria-label="下一张图片">
                 <svg class="ico" aria-hidden="true"><use href="#i-chev-right"></use></svg>
             </button>
         </div>
-        <button class="dialog__close" type="button" data-dialog-close aria-label="Close image preview">&times;</button>
+        <button class="dialog__close" type="button" data-dialog-close aria-label="关闭图片预览">&times;</button>
     </div>
     <div class="dialog__body">
         <img id="lightbox-img" alt="">
