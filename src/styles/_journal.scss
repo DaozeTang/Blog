@@ -60,6 +60,39 @@
   .search-pill-text, .search-pill kbd { display: none; }
 }
 
+// Journal footer --------------------------------------------------------------
+.journal-footer {
+  margin-top: clamp(32px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+}
+.journal-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 24px;
+  padding-top: 8px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  // Keep links clear of the fixed back-to-top control.
+  padding-right: max(var(--gutter), calc(max(18px, env(safe-area-inset-right)) + 64px));
+  small { color: var(--fg-3); font: 12px/1.5 var(--font-mono); }
+}
+.journal-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 2vw, 20px);
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--fg-2);
+    font-size: 14px;
+    white-space: nowrap;
+    text-decoration: none;
+    &:hover, &:focus-visible { color: var(--fg); text-decoration: underline; text-underline-offset: .25em; }
+  }
+}
+
 // Openings --------------------------------------------------------------------
 .opening-title { font-family: var(--font-title); font-weight: 400; letter-spacing: -.01em; line-height: .98; }
 .opening-title i, .opening-title em { font-size: .5em; margin-left: .1em; }
