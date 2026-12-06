@@ -1,3 +1,5 @@
-@use "press";
-@use "journal";
-@use "reading";
+@use 'kit/tokens';
+@use 'kit/base';
+@use 'kit/components';
+@use 'journal';
+@use 'reading';

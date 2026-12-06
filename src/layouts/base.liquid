@@ -4,25 +4,24 @@
     {% include "head" %}
 </head>
 <body>
-    {% include "sprite" %}
+    {% include "kit-sprite" %}
     <a class="skip-link" href="#main-content">跳到正文</a>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.analytics.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
 
     {% include "masthead" %}
 
     <main class="main" id="main-content" tabindex="-1">
-        <div class="shell">
-            {{ content }}
-        </div>
+        {{ content }}
     </main>
 
     {% include "footer" %}
 
     <button class="totop" type="button" id="back-to-top" aria-label="返回页首">
+        <svg class="totop-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle></svg>
         <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
     </button>
 
+    <script src="/scripts/fx.js" defer></script>
     <script src="/scripts/site.js" defer></script>
 </body>
 </html>

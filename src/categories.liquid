@@ -10,10 +10,8 @@ eleventyComputed:
   title: "{{ term.name }}"
 eleventyExcludeFromCollections: true
 ---
-
-<header class="page-opening">
-<h1>{{ term.name | escape }} <i lang="en">Subject</i></h1>
-<p>共 {{ term.items.size }} 篇手记，最近更新的文章在前。</p>
-</header>
-<div class="opening-links"><a class="text-link" href="/categories/">全部分类 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/archive/">归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
-<section aria-label="文章列表"><h2 class="visually-hidden">文章列表</h2>{% assign posts = term.items %}{% include "post-list" %}</section>
+{% capture openingTitle %}<span class="opening-swatch tone-{{ term.name | tone }}" aria-hidden="true"></span>{{ term.name | escape }} <i lang="en">Subject</i>{% endcapture %}
+{% capture openingLede %}共 {{ term.items.size }} 篇手记，最近更新的文章在前。{% endcapture %}
+{% capture openingLinks %}<a class="btn btn-ghost btn-s" href="/categories/">全部分类 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn btn-ghost btn-s" href="/archive/">归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% endcapture %}
+{% assign openingTag = "Category" %}{% assign openingSeed = term.items.size | times: 2.3 %}{% include "opening" %}
+<section class="shell list-page" aria-label="文章列表"><h2 class="visually-hidden">文章列表</h2>{% assign posts = term.items %}{% include "post-list" %}</section>

@@ -6,28 +6,52 @@ eleventyExcludeFromCollections: true
 ---
 
 {% if pagination.pageNumber == 0 %}
-<section class="cover" aria-labelledby="cover-title"><div class="shell cover-grid">
-<div class="cover-text"><h1 id="cover-title">技术手记<span lang="en">Field Notes</span></h1>
-<p>我是 Daoze Tang。在这里记下计算机视觉、Linux 运维和日常折腾中遇到的问题，以及最后奏效的解法。</p>
-<div class="cover-actions"><a class="button button-straw" href="#feed-title">翻阅手记 <svg class="ico" aria-hidden="true"><use href="#i-chev-down"></use></svg></a><a class="cover-archive" href="/archive/">文章归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></div>
-<figure class="specimen" data-specimen>
-  <figcaption><span class="specimen-number">Fig. 02</span><i lang="en" data-specimen-label>Cosmos</i><button class="specimen-toggle" type="button" aria-expanded="false" aria-controls="specimen-bookplate" hidden>翻面</button></figcaption>
-  <img data-specimen-front src="/assets/field/bloom.svg" alt="" fetchpriority="high" width="480" height="590">
-  <div id="specimen-bookplate" class="bookplate" hidden>
-    <div class="bookplate-owner">Daoze Tang</div>
-    <nav aria-label="按主题阅读">{% for term in collections.categories limit: 2 %}<a href="/categories/{{ term.slug }}/">{{ term.name }} <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endfor %}</nav>
-  </div>
-</figure>
-</div></section>
+{% assign latest = collections.posts | first %}{% assign topTerm = collections.categories | first %}
+<section class="cover" aria-labelledby="cover-title">
+<div class="field" data-field data-field-seed="4.2" data-field-focus="0.84,0.32,0.16" data-field-energy="-0.035"></div>
+<div class="shell cover-grid">
+<div class="cover-copy">
+<h1 id="cover-title" class="cover-title"><span class="cover-zh">技术手记</span><span class="cover-en" lang="en"><svg class="cover-spark" aria-hidden="true"><use href="#i-spark"></use></svg>Field Notes</span></h1>
+<p class="cover-lede" data-reveal>我是 Daoze Tang。在这里记下计算机视觉、Linux 运维和日常折腾中遇到的问题，以及最后奏效的解法。</p>
+<div class="cover-actions" data-reveal><a class="btn btn-volt" href="#feed-title" data-magnetic>翻阅手记<svg class="ico" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a><a class="btn btn-ghost" href="/archive/">文章归档<svg class="ico ico-go" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+</div>
+<div class="term" data-tilt="4" data-term>
+<div class="term-bar" aria-hidden="true"><span class="term-dots"><i></i><i></i><i></i></span><span>~/notes — zsh</span><span>{{ collections.categories.size }} dirs</span></div>
+<div class="term-body">
+<p class="term-line" aria-hidden="true"><span class="term-prompt">➜</span><span class="term-path">notes</span><span class="term-cmd" data-type>ls --by-subject</span></p>
+<nav aria-label="按主题阅读"><ul class="term-list">{% for term in collections.categories %}<li class="tone-{{ term.name | tone }}"><a href="/categories/{{ term.slug }}/"><span class="term-swatch" aria-hidden="true"></span><span class="term-name">{{ term.name }}</span><span class="term-meter" aria-hidden="true"><i style="--w:{{ term.items.size | times: 100 | divided_by: topTerm.items.size }}%"></i></span><span class="term-count">{{ term.items.size }}</span></a></li>{% endfor %}</ul></nav>
+<p class="term-line" aria-hidden="true"><span class="term-prompt">➜</span><span class="term-path">notes</span><span class="term-cmd" data-type>tail -n 1 ./posts</span></p>
+<p class="term-out"><span class="visually-hidden">最新一篇：</span><a href="{{ latest.url }}">{{ latest.data.title | escape }}</a><time datetime="{{ latest.data.published | isoDate }}">{{ latest.data.published | readableDate }}</time></p>
+<p class="term-line term-idle" aria-hidden="true"><span class="term-prompt">➜</span><span class="term-path">notes</span><span class="term-caret"></span></p>
+</div>
+</div>
+</div>
+</section>
+<div class="tapes" aria-hidden="true">
+{% assign tapeTones = "pink,volt" | split: "," %}{% for tone in tapeTones %}<div class="marquee tape tape-{{ forloop.index }} tone-{{ tone }}{% if forloop.last %} marquee-reverse{% endif %}" style="--speed:{% if forloop.first %}70s{% else %}84s{% endif %}"><div class="marquee-track">{% for copy in (1..2) %}<div class="marquee-set">{% for term in collections.tagList limit: 16 offset: forloop.parentloop.index0 %}<span class="marquee-item">#{{ term.name }}<svg class="ico"><use href="#i-spark"></use></svg></span>{% endfor %}</div>{% endfor %}</div></div>{% endfor %}
+</div>
 {% else %}
-<header class="page-opening"><h1>手记 <i>第 {{ pagination.pageNumber | plus: 1 }} 页</i></h1></header>
+<header class="opening opening--compact">
+<div class="field" data-field data-field-energy="-0.06" data-field-seed="{{ pagination.pageNumber | times: 3.7 }}" data-field-focus="0.86,0.3,0.3"></div>
+<div class="shell"><p class="opening-kicker" data-reveal><span class="chip"><span class="live-dot"></span>技术手记</span><span class="chip">Page {{ pagination.pageNumber | plus: 1 }} / {{ pagination.pages.size }}</span></p><h1 class="opening-title" data-reveal>手记 <i>第 {{ pagination.pageNumber | plus: 1 }} 页</i></h1></div>
+</header>
 {% endif %}
-<div class="journal-grid"><section aria-labelledby="feed-title">
-<div class="section-title"><h2 id="feed-title">近期手记 <em lang="en">Entries</em></h2><a class="rss-link" href="/rss.xml" aria-label="RSS 订阅"><svg class="ico" aria-hidden="true"><use href="#i-rss"></use></svg> RSS</a></div>
+<div class="shell journal">
+<section class="feed" aria-labelledby="feed-title">
+<header class="sec-head" data-reveal><span class="sec-idx"><b>01</b>Latest</span><h2 class="sec-title" id="feed-title">近期手记 <em lang="en">Entries</em></h2><span class="sec-rule" aria-hidden="true"></span><a class="sec-aside chip" href="/rss.xml" aria-label="RSS 订阅"><svg class="ico" aria-hidden="true"><use href="#i-rss"></use></svg>RSS</a></header>
 {% include "post-list" %}
 {% include "pagination" %}
 </section>
 <aside class="directory" aria-label="浏览手记">
+<button class="search-field" type="button" data-open-search><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span>搜索手记…</span><kbd aria-hidden="true">/</kbd></button>
+<div class="dir-card card">
 <div class="dir-label"><h2>分类索引</h2><i lang="en">Index</i></div>
-<ul>{% for term in collections.categories %}<li><a href="/categories/{{ term.slug }}/"><span>{{ term.name }}</span><small>{{ term.items.size }}</small></a></li>{% endfor %}</ul>
-<div class="dir-bottom"><a class="text-link" href="/tags/">全部标签 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/search/">搜索手记 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></aside></div>
+{% assign topTerm = collections.categories | first %}<ul class="dir-list">{% for term in collections.categories %}<li class="tone-{{ term.name | tone }}"><a href="/categories/{{ term.slug }}/"><span class="dir-name">{{ term.name }}</span><small>{{ term.items.size }}</small><span class="dir-meter" aria-hidden="true"><i style="--w:{{ term.items.size | times: 100 | divided_by: topTerm.items.size }}%"></i></span></a></li>{% endfor %}</ul>
+</div>
+<div class="dir-card card">
+<div class="dir-label"><h2>常用标签</h2><i lang="en">Tags</i></div>
+<div class="terms">{% for term in collections.tagList limit: 14 %}<a class="tag" href="/tags/{{ term.slug }}/">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endfor %}</div>
+<div class="dir-bottom"><a class="tlink" href="/tags/">全部标签 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="tlink" href="/search/">搜索手记 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+</div>
+</aside>
+</div>

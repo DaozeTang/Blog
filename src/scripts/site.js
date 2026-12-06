@@ -1,5 +1,6 @@
 /* =============================================================================
-   Field Notes — blog behaviour.
+   Field Notes — blog behaviour. Visual effects (field, reveals, spotlight)
+   live in fx.js, the shared Voltage kit.
    Progressive enhancement only: search falls back to /search/, code blocks keep
    their plain markup, images stay readable without the lightbox.
    ============================================================================= */
@@ -8,8 +9,8 @@
 
     var root = document.documentElement;
     var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    var mobileQuery = window.matchMedia("(max-width: 760px)");
+    var lightQuery = window.matchMedia("(prefers-color-scheme: light)");
+    var mobileQuery = window.matchMedia("(max-width: 860px)");
     var reducedMotion = motionQuery.matches;
 
     function listenMedia(query, handler) {
@@ -33,37 +34,46 @@
 
     listenMedia(motionQuery, function (event) { reducedMotion = event.matches; });
 
-    /* The specimen caption remains available while the two faces change. */
-    var sheet = document.querySelector("[data-specimen]");
-    if (sheet) {
-        var turn = sheet.querySelector(".specimen-toggle");
-        var front = sheet.querySelector("[data-specimen-front]");
-        var verso = document.getElementById(turn.getAttribute("aria-controls"));
-        var caption = sheet.querySelector("[data-specimen-label]");
-        var turning = false;
-        turn.hidden = false;
-        function displayFace(back) {
-            front.hidden = back;
-            verso.hidden = !back;
-            turn.setAttribute("aria-expanded", String(back));
-            turn.textContent = back ? "返回图版" : "翻面";
-            caption.textContent = back ? "Ex libris" : "Cosmos";
-        }
-        turn.addEventListener("click", function () {
-            if (turning) return;
-            var back = turn.getAttribute("aria-expanded") !== "true";
-            if (reducedMotion || !sheet.animate) { displayFace(back); return; }
-            turning = true;
-            var sign = back ? 1 : -1;
-            function position(angle) { return "perspective(850px) rotate(3deg) rotateY(" + angle + "deg)"; }
-            var out = sheet.animate([{ transform: position(0) }, { transform: position(sign * 88) }], { duration: 150, easing: "ease-in" });
-            out.onfinish = function () {
-                displayFace(back);
-                var enter = sheet.animate([{ transform: position(-sign * 88) }, { transform: position(0) }], { duration: reducedMotion ? 0 : 220, easing: "cubic-bezier(.12,.7,.25,1)" });
-                enter.onfinish = enter.oncancel = function () { turning = false; };
-            };
-            out.oncancel = function () { turning = false; };
+    /* Cover terminal: type the commands, then let the listing appear. The
+       markup is complete without this; it is decoration only. */
+    var term = document.querySelector("[data-term]");
+    if (term && !reducedMotion && "IntersectionObserver" in window) {
+        var lines = Array.prototype.slice.call(term.querySelectorAll(".term-line"));
+        var commands = Array.prototype.map.call(term.querySelectorAll("[data-type]"), function (el) {
+            var text = el.textContent; el.textContent = ""; return { el: el, text: text };
         });
+        term.classList.add("is-typing");
+        var typeInto = function (item, done) {
+            var i = 0;
+            var tick = function () {
+                i += 1;
+                item.el.textContent = item.text.slice(0, i);
+                if (i < item.text.length) window.setTimeout(tick, 38 + Math.random() * 50);
+                else window.setTimeout(done, 260);
+            };
+            tick();
+        };
+        var stage = function (index) {
+            if (lines[index]) lines[index].classList.add("is-on");
+            if (index === 0) typeInto(commands[0], function () {
+                term.classList.add("show-list");
+                Array.prototype.forEach.call(term.querySelectorAll(".term-list li"), function (li, n) {
+                    window.setTimeout(function () { li.style.opacity = "1"; var bar = li.querySelector(".term-meter i"); if (bar) bar.style.width = "var(--w)"; }, 90 * n);
+                });
+                window.setTimeout(function () { stage(1); }, 90 * term.querySelectorAll(".term-list li").length + 200);
+            });
+            else if (index === 1) typeInto(commands[1], function () {
+                var out = term.querySelector(".term-out"); if (out) out.style.opacity = "1";
+                window.setTimeout(function () { stage(2); }, 300);
+            });
+            else { term.classList.remove("is-typing"); }
+        };
+        var watch = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) return;
+            watch.disconnect();
+            window.setTimeout(function () { stage(0); }, 700);
+        }, { threshold: 0.4 });
+        watch.observe(term);
     }
 
     var toastTimer = null;
@@ -87,7 +97,7 @@
        ------------------------------------------------------------------ */
 
     var themeToggle = document.getElementById("theme-toggle");
-    var THEME_COLORS = { light: "#f5f1e4", dark: "#122d25" };
+    var THEME_COLORS = { light: "#f2f0ea", dark: "#09090d" };
     var MODE_ORDER = ["light", "dark", "system"];
     var MODE_LABELS = {
         dark: "当前：深色；切换为跟随系统",
@@ -101,7 +111,7 @@
     }
 
     function appliedTheme(mode) {
-        return mode === "system" ? (darkQuery.matches ? "dark" : "light") : mode;
+        return mode === "system" ? (lightQuery.matches ? "light" : "dark") : mode;
     }
 
     function persistMode(mode) {
@@ -143,12 +153,13 @@
         themeToggle.addEventListener("click", function () {
             var next = MODE_ORDER[(MODE_ORDER.indexOf(currentMode()) + 1) % MODE_ORDER.length];
             persistMode(next);
-            applyMode(next, true);
+            var apply = function () { applyMode(next, true); };
+            if (window.DZFX) window.DZFX.themeSwap(apply, themeToggle); else apply();
         });
         applyMode(currentMode());
     }
 
-    listenMedia(darkQuery, function () {
+    listenMedia(lightQuery, function () {
         if (currentMode() === "system") applyMode("system");
     });
 
@@ -180,6 +191,7 @@
             header.classList.add("is-open");
             burger.setAttribute("aria-expanded", "true");
             burger.setAttribute("aria-label", "收起导航");
+            burger.querySelector("use").setAttribute("href", "#i-close");
             if (opts.focus) {
                 var first = drawer.querySelector("a, button");
                 if (first) first.focus();
@@ -189,6 +201,7 @@
             header.classList.remove("is-open");
             burger.setAttribute("aria-expanded", "false");
             burger.setAttribute("aria-label", "展开导航");
+            burger.querySelector("use").setAttribute("href", "#i-menu");
             drawer.hidden = true;
             if (opts.restoreFocus && wasOpen) burger.focus();
         }
@@ -309,6 +322,12 @@
     }
 
     if (searchLink) searchLink.addEventListener("click", openSearch);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-open-search]"), function (button) {
+        button.addEventListener("click", function (event) {
+            if (searchDialog && typeof searchDialog.showModal === "function") openSearch(event);
+            else window.location.href = "/search/";
+        });
+    });
 
     document.addEventListener("keydown", function (event) {
         var target = event.target;
@@ -333,6 +352,7 @@
             var max = document.documentElement.scrollHeight - window.innerHeight;
             var ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
             var lit = Math.round(ratio * segments.length);
+            root.style.setProperty("--read", ratio.toFixed(4));
             for (var i = 0; i < segments.length; i++) {
                 segments[i].classList.toggle("is-on", i < lit);
             }
@@ -630,6 +650,10 @@
     if (backToTop) {
         var syncBackToTop = function () {
             backToTop.classList.toggle("is-visible", window.scrollY > 480);
+            if (!progress) {
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                root.style.setProperty("--read", (max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0).toFixed(4));
+            }
         };
         window.addEventListener("scroll", syncBackToTop, { passive: true });
         syncBackToTop();

@@ -16,4 +16,4 @@ The source of truth is the Markdown collection, including dates, topics, links, 
 
 ## Relationship
 
-These are separate Eleventy projects and remain independently deployable. The user selected a shared botanical-print visual identity, with a person-first homepage and a journal optimized for reading.
+These are separate Eleventy projects and remain independently deployable. They share the Voltage visual identity — a vivid, kinetic design kit with a live thermal field — with a person-first homepage and a journal whose article pages are optimized for reading.

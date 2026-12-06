@@ -6,6 +6,7 @@ const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
 const GithubSlugger = require("github-slugger");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const { writeDisplayFont } = require("./scripts/display-font");
 
 const ghSlug = (value) => new GithubSlugger().slug(String(value));
 
@@ -126,9 +127,16 @@ module.exports = function (eleventyConfig) {
         );
     };
 
-    eleventyConfig.addCollection("categories", (api) =>
-        collectTerms(livePosts(api).sort(byDateDesc), "category")
-    );
+    // Each category keeps one accent tone, assigned by rank so the largest
+    // subjects get the strongest colours. Tags stay neutral.
+    const TONES = ["volt", "pink", "cyan", "violet", "orange", "blue"];
+    const categoryTones = new Map();
+    eleventyConfig.addCollection("categories", (api) => {
+        const terms = collectTerms(livePosts(api).sort(byDateDesc), "category");
+        terms.forEach((term, index) => categoryTones.set(term.slug, TONES[index % TONES.length]));
+        return terms;
+    });
+    eleventyConfig.addFilter("tone", (name) => categoryTones.get(ghSlug(name)) || "volt");
 
     eleventyConfig.addCollection("tagList", (api) =>
         collectTerms(livePosts(api).sort(byDateDesc), "tags")
@@ -268,6 +276,11 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
     eleventyConfig.addPassthroughCopy({ "src/content/posts/images": "posts/images" });
     eleventyConfig.addPassthroughCopy({ "src/scripts": "scripts" });
+
+    // Chinese display face, subset to the characters titles can use.
+    eleventyConfig.on("eleventy.after", async ({ dir }) => {
+        await writeDisplayFont(dir.output);
+    });
 
     eleventyConfig.setServerOptions({ showAllHosts: true });
 

@@ -1,13 +1,15 @@
 {% assign offset = 0 %}{% if pagination.alias == "posts" %}{% assign offset = pagination.pageNumber | times: pagination.size %}{% endif %}
-<ol class="entries" start="{{ offset | plus: 1 }}">
+<ol class="entries" start="{{ offset | plus: 1 }}" data-stagger>
 {% for post in posts %}
-<li><article class="entry">
-<div class="entry-date"><time datetime="{{ post.data.published | isoDate }}"><span>{{ post.data.published | date: "%m.%d" }}</span>{{ post.data.published | date: "%Y" }}</time></div>
-<div class="entry-copy"><div class="entry-meta">{% if post.data.category %}<a href="/categories/{{ post.data.category | ghSlug }}/">{{ post.data.category }}</a><b aria-hidden="true">/</b>{% endif %}<span>{{ post.templateContent | readingTime | replace: " min read", " 分钟" }}</span>{% if post.data.pinned %}<strong>置顶</strong>{% endif %}</div>
-<h3><a href="{{ post.url }}">{{ post.data.title | escape }}</a></h3>
-{% assign cleanDesc = post.data.description | remove: "。" | strip %}{% if post.data.description and cleanDesc != post.data.title %}<p>{{ post.data.description | escape }}</p>{% endif %}
-<div class="entry-tags">{% for tag in post.data.tags limit: 4 %}<a href="/tags/{{ tag | ghSlug }}/">#{{ tag }}</a>{% endfor %}</div></div>
-<a class="entry-arrow" href="{{ post.url }}" aria-hidden="true" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+<li class="entry tone-{{ post.data.category | tone }}" data-reveal><article class="entry-card spot">
+<div class="entry-date"><time datetime="{{ post.data.published | isoDate }}"><b>{{ post.data.published | date: "%m.%d" }}</b><span>{{ post.data.published | date: "%Y" }}</span></time></div>
+<div class="entry-copy">
+<div class="entry-meta">{% if post.data.category %}<a class="chip chip-fill" href="/categories/{{ post.data.category | ghSlug }}/">{{ post.data.category }}</a>{% endif %}<span class="entry-read"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>{{ post.templateContent | readingTime | replace: " min read", " 分钟" }}</span>{% if post.data.pinned %}<strong class="chip">置顶</strong>{% endif %}</div>
+<h3 class="entry-title"><a href="{{ post.url }}">{{ post.data.title | escape }}</a></h3>
+{% assign cleanDesc = post.data.description | remove: "。" | strip %}{% assign cleanTitle = post.data.title | strip %}{% if post.data.description and cleanDesc != cleanTitle %}<p class="entry-desc">{{ post.data.description | escape }}</p>{% endif %}
+<div class="entry-tags">{% for tag in post.data.tags limit: 4 %}<a href="/tags/{{ tag | ghSlug }}/">#{{ tag }}</a>{% endfor %}</div>
+</div>
+<span class="entry-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"></use></svg></span>
 </article></li>
 {% endfor %}
 </ol>

@@ -18,9 +18,9 @@
     </div>
 
     {% if pagination.href.next %}
-    <a class="pager__btn" href="{{ pagination.href.next }}">下一页<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    <a class="pager__btn" href="{{ pagination.href.next }}">下一页<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     {% else %}
-    <span class="pager__btn is-disabled" aria-hidden="true">下一页<svg class="ico"><use href="#i-arrow-right"></use></svg></span>
+    <span class="pager__btn is-disabled" aria-hidden="true">下一页<svg class="ico"><use href="#i-arrow"></use></svg></span>
     {% endif %}
 </nav>
 {% endif %}

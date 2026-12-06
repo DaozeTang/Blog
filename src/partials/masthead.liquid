@@ -1,29 +1,22 @@
-<header class="site-header" id="site-header">
-<div class="shell header-inner">
-<a class="wordmark" href="/" aria-label="Daoze Tang，技术手记首页"><span class="imprint"><svg class="ico" aria-hidden="true"><use href="#i-leaf"></use></svg></span><span>Daoze Tang</span></a>
-<nav class="desktop-nav" aria-label="主导航">
-{% for item in navigation.pages %}
-<a class="nav-link{% if item.name == navTitle %} active{% endif %}" href="{{ item.url }}"{% if item.name == navTitle %} aria-current="{% if item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ item.label }}</a>
-{% endfor %}
-{% for item in navigation.external %}
-<a class="nav-link" href="{{ item.url }}">{{ item.label }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-{% endfor %}
+<header class="hdr" id="site-header">
+<div class="hdr-bar">
+<a class="brand" href="/" aria-label="Daoze Tang，技术手记首页"><svg class="brand-mark" aria-hidden="true"><use href="#i-mark"></use></svg><span data-scramble>Daoze Tang</span><em class="brand-tag">手记</em></a>
+<nav class="nav" aria-label="主导航">
+{% for item in navigation.pages %}<a href="{{ item.url }}"{% if item.name == navTitle %} aria-current="{% if item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ item.label }}</a>{% endfor %}
+{% for item in navigation.external %}<a href="{{ item.url }}">{{ item.label }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endfor %}
 </nav>
-<div class="header-actions">
-<a class="icon-button" id="nav-search-btn" href="/search/" aria-label="搜索手记" aria-haspopup="dialog" aria-keyshortcuts="/"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg></a>
-<button class="icon-button" id="theme-toggle" type="button" aria-label="切换配色"><svg class="ico" aria-hidden="true"><use class="theme-icon theme-icon--light" href="#i-sun"></use><use class="theme-icon theme-icon--dark" href="#i-moon"></use><use class="theme-icon theme-icon--system" href="#i-monitor"></use></svg></button>
-<button class="icon-button nav-burger" id="nav-burger" type="button" aria-label="展开导航" aria-controls="nav-drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
-</div></div>
-<nav class="nav-drawer" id="nav-drawer" hidden aria-label="移动导航"><div class="shell drawer-inner">
-{% for item in navigation.pages %}
-<a class="nav-link{% if item.name == navTitle %} active{% endif %}" href="{{ item.url }}"{% if item.name == navTitle %} aria-current="{% if item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ item.label }}</a>
-{% endfor %}
-{% for item in navigation.external %}
-<a class="nav-link" href="{{ item.url }}">{{ item.label }} <svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>
-{% endfor %}
-</div></nav>
+<div class="hdr-actions">
+<a class="search-pill" id="nav-search-btn" href="/search/" aria-label="搜索手记" aria-haspopup="dialog" aria-keyshortcuts="/"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg><span class="search-pill-text">搜索</span><kbd aria-hidden="true">/</kbd></a>
+<button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换配色"><svg class="ico ti ti-light" aria-hidden="true"><use href="#i-sun"></use></svg><svg class="ico ti ti-dark" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="ico ti ti-system" aria-hidden="true"><use href="#i-system"></use></svg></button>
+<button class="icon-btn burger" id="nav-burger" type="button" aria-label="展开导航" aria-controls="nav-drawer" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+</div>
+</div>
+<nav class="drawer" id="nav-drawer" hidden aria-label="移动导航">
+{% for item in navigation.pages %}<a href="{{ item.url }}"{% if item.name == navTitle %} aria-current="{% if item.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ item.label }}<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% endfor %}
+{% for item in navigation.external %}<a href="{{ item.url }}">{{ item.label }}<svg class="ico" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endfor %}
+</nav>
 </header>
-<dialog id="search-dialog" aria-labelledby="search-dialog-title">
-<div class="dialog__head"><h2 id="search-dialog-title">搜索手记</h2><button class="dialog__close" type="button" data-dialog-close aria-label="关闭搜索">×</button></div>
+<dialog class="sheet" id="search-dialog" aria-labelledby="search-dialog-title">
+<div class="dialog__head"><h2 id="search-dialog-title"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>搜索手记</h2><button class="dialog__close" type="button" data-dialog-close aria-label="关闭搜索"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
 <div class="dialog__body"><div id="navbar-search" class="pagefind-box"><p role="status">正在载入搜索索引…</p></div><p class="search-hint"><kbd>Esc</kbd> 关闭 · <a href="/search/">前往搜索页</a></p></div>
 </dialog>

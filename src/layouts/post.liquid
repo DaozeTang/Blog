@@ -3,43 +3,37 @@ layout: base.liquid
 ogType: article
 navTitle: Posts
 ---
-{% capture tocHtml %}{{ content | tocList }}{% endcapture %}
-<article data-pagefind-body>
+{% capture tocHtml %}{{ content | tocList }}{% endcapture %}{% assign postTone = category | tone %}
+<article class="post tone-{{ postTone }}" data-pagefind-body>
     <div class="progress" id="reading-progress" aria-hidden="true">
         {% for i in (1..32) %}<span class="progress__seg"></span>{% endfor %}
     </div>
 
-    <header class="post-head">
-        <nav class="post-path" data-pagefind-ignore aria-label="手记路径"><a href="/">技术手记</a> <span>/</span>
-        {% if category and category != "" %}
-        <a href="/categories/{{ category | ghSlug }}/">{{ category }}</a>
-        {% endif %}
+    <header class="post-hero">
+        <div class="field" data-field data-field-energy="-0.07" data-field-seed="{{ title | size | times: 1.37 }}" data-field-focus="0.9,0.25,0.22" data-field-zoom="1.1"></div>
+        <div class="shell">
+            <nav class="post-path" data-pagefind-ignore aria-label="手记路径"><a class="chip" href="/"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>技术手记</a>
+            {% if category and category != "" %}<a class="chip chip-fill" href="/categories/{{ category | ghSlug }}/">{{ category }}</a>{% endif %}
+            {% if pinned %}<span class="chip">置顶</span>{% endif %}
+            </nav>
+            <h1 class="post-title">{{ title }}</h1>
 
-        </nav>
-        <h1 class="post-title">{{ title }}</h1>
+            <ul class="post-meta" data-pagefind-ignore>
+                <li><span class="post-meta__k">发布</span><time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time></li>
+                {% if updated %}<li><span class="post-meta__k">更新</span><span>{{ updated | readableDate }}</span></li>{% endif %}
+                <li><span class="post-meta__k">阅读</span><span>{{ content | readingTime | replace: " min read", " 分钟" }}</span></li>
+                <li><span class="post-meta__k">篇幅</span><span>{{ content | wordCount }} 字</span></li>
+            </ul>
 
-        <ul class="post-meta" data-pagefind-ignore>
-            <li><span class="post-meta__k">发布</span><time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time></li>
-            {% if updated %}
-            <li><span class="post-meta__k">更新</span><span>{{ updated | readableDate }}</span></li>
+            {% if tags.size > 0 %}
+            <div class="post-tags" data-pagefind-ignore>
+                {% for tag in tags %}<a class="tag" href="/tags/{{ tag | ghSlug }}/">#{{ tag }}</a>{% endfor %}
+            </div>
             {% endif %}
-            <li><span class="post-meta__k">阅读</span><span>{{ content | readingTime | replace: " min read", " 分钟" }}</span></li>
-            <li><span class="post-meta__k">篇幅</span><span>{{ content | wordCount }} 字</span></li>
-            {% if pinned %}
-            <li class="post-meta__pin">置顶</li>
-            {% endif %}
-        </ul>
-
-        {% if tags.size > 0 %}
-        <div class="post-tags" data-pagefind-ignore>
-            {% for tag in tags %}
-            <a class="post-tag" href="/tags/{{ tag | ghSlug }}/"><span class="post-tag__hash" aria-hidden="true">#</span>{{ tag }}</a>
-            {% endfor %}
         </div>
-        {% endif %}
     </header>
 
-    <div class="post-body{% if tocHtml == '' %} no-toc{% endif %}">
+    <div class="shell post-body{% if tocHtml == '' %} no-toc{% endif %}">
         {% if tocHtml != '' %}
         <aside class="post-toc" aria-label="文章目录" data-pagefind-ignore>
             <nav class="toc">
@@ -57,30 +51,30 @@ navTitle: Posts
 
     <p class="visually-hidden" id="copy-status" role="status" aria-live="polite" data-pagefind-ignore></p>
 
-    <footer class="post-footer" data-pagefind-ignore>
+    <footer class="shell post-footer" data-pagefind-ignore>
         {% assign newerPost = collections.posts | getPreviousCollectionItem %}
         {% assign olderPost = collections.posts | getNextCollectionItem %}
         {% if newerPost or olderPost %}
         <nav class="post-nav" aria-label="相邻手记">
             {% if newerPost %}
-            <a class="post-nav__card" href="{{ newerPost.url }}">
+            <a class="post-nav__card spot" href="{{ newerPost.url }}">
                 <span class="post-nav__label"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>较新一篇</span>
                 <span class="post-nav__title">{{ newerPost.data.title }}</span>
             </a>
             {% else %}
-            <a class="post-nav__card" href="/">
+            <a class="post-nav__card spot" href="/">
                 <span class="post-nav__label"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>目录</span>
                 <span class="post-nav__title">全部手记</span>
             </a>
             {% endif %}
             {% if olderPost %}
-            <a class="post-nav__card post-nav--next" href="{{ olderPost.url }}">
-                <span class="post-nav__label">较早一篇<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            <a class="post-nav__card post-nav--next spot" href="{{ olderPost.url }}">
+                <span class="post-nav__label">较早一篇<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
                 <span class="post-nav__title">{{ olderPost.data.title }}</span>
             </a>
             {% else %}
-            <a class="post-nav__card" href="/">
-                <span class="post-nav__label">目录<svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+            <a class="post-nav__card post-nav--next spot" href="/">
+                <span class="post-nav__label">目录<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
                 <span class="post-nav__title">全部手记</span>
             </a>
             {% endif %}
@@ -89,40 +83,42 @@ navTitle: Posts
     </footer>
 </article>
 
-<section class="comments" id="comments" data-pagefind-ignore>
-    <header class="section-title">
-        <h2>读者留言 <i lang="en">Comments</i></h2><span>via GitHub</span>
+<section class="shell comments" id="comments" data-pagefind-ignore>
+    <header class="sec-head">
+        <span class="sec-idx"><b>#</b>via GitHub</span>
+        <h2 class="sec-title">读者留言 <em lang="en">Comments</em></h2>
+        <span class="sec-rule" aria-hidden="true"></span>
     </header>
-    <div class="comments__body">
+    <div class="comments__body card">
         <div id="giscus-container"></div>
     </div>
     <script>
-        (function () {
-            var container = document.getElementById("giscus-container");
-            if (!container) return;
-            var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-            var s = document.createElement("script");
-            var attrs = {
-                "src": "https://giscus.app/client.js",
-                "data-repo": "{{ site.giscus.repo }}",
-                "data-repo-id": "{{ site.giscus.repo_id }}",
-                "data-category": "{{ site.giscus.category }}",
-                "data-category-id": "{{ site.giscus.category_id }}",
-                "data-mapping": "{{ site.giscus.mapping }}",
-                "data-strict": "{{ site.giscus.strict }}",
-                "data-reactions-enabled": "{{ site.giscus.reactions_enabled }}",
-                "data-emit-metadata": "{{ site.giscus.emit_metadata }}",
-                "data-input-position": "{{ site.giscus.input_position }}",
-                "data-theme": isDark ? "noborder_dark" : "noborder_light",
-                "data-lang": "{{ site.giscus.lang }}",
-                "data-loading": "{{ site.giscus.loading }}",
-                "crossorigin": "anonymous"
-            };
-            for (var key in attrs) s.setAttribute(key, attrs[key]);
-            s.async = true;
-            container.appendChild(s);
-        })();
-    </script>
+            (function () {
+                var container = document.getElementById("giscus-container");
+                if (!container) return;
+                var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+                var s = document.createElement("script");
+                var attrs = {
+                    "src": "https://giscus.app/client.js",
+                    "data-repo": "{{ site.giscus.repo }}",
+                    "data-repo-id": "{{ site.giscus.repo_id }}",
+                    "data-category": "{{ site.giscus.category }}",
+                    "data-category-id": "{{ site.giscus.category_id }}",
+                    "data-mapping": "{{ site.giscus.mapping }}",
+                    "data-strict": "{{ site.giscus.strict }}",
+                    "data-reactions-enabled": "{{ site.giscus.reactions_enabled }}",
+                    "data-emit-metadata": "{{ site.giscus.emit_metadata }}",
+                    "data-input-position": "{{ site.giscus.input_position }}",
+                    "data-theme": isDark ? "noborder_dark" : "noborder_light",
+                    "data-lang": "{{ site.giscus.lang }}",
+                    "data-loading": "{{ site.giscus.loading }}",
+                    "crossorigin": "anonymous"
+                };
+                for (var key in attrs) s.setAttribute(key, attrs[key]);
+                s.async = true;
+                container.appendChild(s);
+            })();
+        </script>
 </section>
 
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">
@@ -137,7 +133,7 @@ navTitle: Posts
                 <svg class="ico" aria-hidden="true"><use href="#i-chev-right"></use></svg>
             </button>
         </div>
-        <button class="dialog__close" type="button" data-dialog-close aria-label="关闭图片预览">&times;</button>
+        <button class="dialog__close" type="button" data-dialog-close aria-label="关闭图片预览"><svg class="ico" aria-hidden="true"><use href="#i-close"></use></svg></button>
     </div>
     <div class="dialog__body">
         <img id="lightbox-img" alt="">

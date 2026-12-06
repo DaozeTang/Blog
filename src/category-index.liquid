@@ -6,10 +6,8 @@ permalink: /categories/
 eleventyExcludeFromCollections: true
 description: Every category in the blog archive with its post count and latest entry.
 ---
-
-<header class="page-opening">
-<h1>文章分类 <i lang="en">Subjects</i></h1>
-<p>按主题浏览 {{ collections.posts.size }} 篇技术手记。</p>
-</header>
-<div class="opening-links"><a class="text-link" href="/archive/">按年归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/tags/">标签索引 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
-<ul class="subject-list">{% for term in collections.categories %}<li><a href="/categories/{{ term.slug }}/"><h2>{{ term.name }}</h2><span>最近一篇 · {{ term.items.first.data.title | escape }}</span><small>{{ term.items.size }} 篇</small><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>{% endfor %}</ul>
+{% capture openingTitle %}文章分类 <i lang="en">Subjects</i>{% endcapture %}
+{% capture openingLede %}按主题浏览 {{ collections.posts.size }} 篇技术手记。{% endcapture %}
+{% capture openingLinks %}<a class="btn btn-ghost btn-s" href="/archive/">按年归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn btn-ghost btn-s" href="/tags/">标签索引 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% endcapture %}
+{% assign openingTag = "Index" %}{% assign openingSeed = 8.8 %}{% include "opening" %}
+<ul class="shell subject-list" data-stagger>{% for term in collections.categories %}<li class="tone-{{ term.name | tone }}" data-reveal><a class="subject-card" href="/categories/{{ term.slug }}/"><span class="subject-count">{{ term.items.size }}<small>篇</small></span><h2>{{ term.name }}</h2><span class="subject-latest"><span>最近一篇</span>{{ term.items.first.data.title | escape }}</span><span class="subject-go" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></span></a></li>{% endfor %}</ul>

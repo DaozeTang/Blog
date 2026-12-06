@@ -1,0 +1,10 @@
+<header class="opening">
+<div class="field" data-field data-field-energy="-0.06" data-field-seed="{{ openingSeed | default: 2.4 }}" data-field-focus="0.86,0.3,0.3"></div>
+<div class="shell">
+<p class="opening-kicker" data-reveal><span class="chip"><span class="live-dot"></span>技术手记</span>{% if openingTag %}<span class="chip">{{ openingTag }}</span>{% endif %}</p>
+<h1 class="opening-title" data-reveal>{{ openingTitle }}</h1>
+{% if openingLede %}<p class="opening-lede" data-reveal>{{ openingLede }}</p>{% endif %}
+{% if openingFacts %}<div class="opening-facts" data-reveal>{{ openingFacts }}</div>{% endif %}
+{% if openingLinks %}<div class="opening-links" data-reveal>{{ openingLinks }}</div>{% endif %}
+</div>
+</header>

@@ -4,22 +4,21 @@ title: 文章归档
 navTitle: Archive
 permalink: /archive/
 ---
-
-<header class="page-opening">
-<h1>文章归档 <i lang="en">Archive</i></h1>
-<p>共 {{ collections.posts.size }} 篇手记，按写作年份整理。</p>
-</header>
-<div class="archive-grid"><div><section id="timeline" aria-labelledby="timeline-title">
-<div class="section-title"><h2 id="timeline-title">写作年表 <em lang="en">Chronology</em></h2></div>
+{% capture openingTitle %}文章归档 <i lang="en">Archive</i>{% endcapture %}
+{% capture openingLede %}共 {{ collections.posts.size }} 篇手记，按写作年份整理。{% endcapture %}
+{% capture openingFacts %}<span><b>{{ collections.posts.size }}</b> 篇手记</span><span><b>{{ collections.postsByYear.size }}</b> 个年份</span><span><b>{{ collections.categories.size }}</b> 个分类</span><span><b>{{ collections.tagList.size }}</b> 个标签</span>{% endcapture %}
+{% assign openingTag = "Chronology" %}{% assign openingSeed = 6.1 %}{% include "opening" %}
+<div class="shell archive-grid"><div><section id="timeline" aria-labelledby="timeline-title">
+<header class="sec-head" data-reveal><span class="sec-idx"><b>01</b>By year</span><h2 class="sec-title" id="timeline-title">写作年表 <em lang="en">Chronology</em></h2><span class="sec-rule" aria-hidden="true"></span></header>
 {% for group in collections.postsByYear %}
-<section class="year" id="year-{{ group.year }}"><h3>{{ group.year }}<small>{{ group.items.size }} 篇</small></h3>
-<ol class="archive-rows">{% for post in group.items %}<li><a href="{{ post.url }}"><time datetime="{{ post.data.published | isoDate }}">{{ post.data.published | monthDay }}</time><span>{{ post.data.title | escape }}</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>{% endfor %}</ol></section>
+<section class="year" id="year-{{ group.year }}"><h3 class="year-head" data-reveal><span class="year-num">{{ group.year }}</span><small>{{ group.items.size }} 篇</small></h3>
+<ol class="archive-rows" data-stagger>{% for post in group.items %}<li class="tone-{{ post.data.category | tone }}" data-reveal><a href="{{ post.url }}"><time datetime="{{ post.data.published | isoDate }}">{{ post.data.published | monthDay }}</time><span class="row-title">{{ post.data.title | escape }}</span>{% if post.data.category %}<span class="row-cat">{{ post.data.category }}</span>{% endif %}<svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>{% endfor %}</ol></section>
 {% endfor %}
 </section></div>
-<aside class="archive-aside"><section id="categories">
-<div class="section-title"><h2 id="cat-title">分类 <em lang="en">Subjects</em></h2></div>
-<div class="terms">{% for term in collections.categories %}<a class="tag" href="/categories/{{ term.slug }}/">{{ term.name }} <small>{{ term.items.size }}</small></a>{% endfor %}</div><a class="text-link" href="/categories/">分类目录 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></section><section id="tags">
-<div class="section-title"><h2 id="tag-title">标签 <em lang="en">Tags</em></h2></div>
+<aside class="archive-aside"><section id="categories" class="card aside-card">
+<div class="dir-label"><h2 id="cat-title">分类</h2><i lang="en">Subjects</i></div>
+<div class="terms">{% for term in collections.categories %}<a class="tag tag-tone tone-{{ term.name | tone }}" href="/categories/{{ term.slug }}/">{{ term.name }} <small>{{ term.items.size }}</small></a>{% endfor %}</div><a class="tlink" href="/categories/">分类目录 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><section id="tags" class="card aside-card">
+<div class="dir-label"><h2 id="tag-title">标签</h2><i lang="en">Tags</i></div>
 <div class="terms">{% for term in collections.tagList limit:18 %}<a class="tag" href="/tags/{{ term.slug }}/">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endfor %}</div>
-{% if collections.tagList.size > 18 %}<details><summary>其余 {{ collections.tagList.size | minus: 18 }} 个标签</summary><div class="terms">{% for term in collections.tagList offset:18 %}<a class="tag" href="/tags/{{ term.slug }}/">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endfor %}</div></details>{% endif %}
-<a class="text-link" href="/tags/">全部标签 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></section><a class="text-link" href="/rss.xml"><svg class="ico" aria-hidden="true"><use href="#i-rss"></use></svg> 订阅 RSS</a></aside></div>
+{% if collections.tagList.size > 18 %}<details class="more-terms"><summary>其余 {{ collections.tagList.size | minus: 18 }} 个标签<svg class="ico" aria-hidden="true"><use href="#i-plus"></use></svg></summary><div class="terms">{% for term in collections.tagList offset:18 %}<a class="tag" href="/tags/{{ term.slug }}/">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endfor %}</div></details>{% endif %}
+<a class="tlink" href="/tags/">全部标签 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a></section><a class="btn btn-volt btn-s" href="/rss.xml"><svg class="ico" aria-hidden="true"><use href="#i-rss"></use></svg> 订阅 RSS</a></aside></div>

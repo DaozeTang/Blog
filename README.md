@@ -9,7 +9,7 @@ npm install
 npm run serve     # dev server with live reload (search index not built)
 npm run build     # production build into _site/ + Pagefind index
 npm run new-post -- my-post-slug
-npm run theme:check   # validate the shared botanical plates (also runs before build)
+npm run kit:check     # validate the shared Voltage design kit (also runs before build)
 ```
 
 Fenced code blocks need a Prism language tag to be highlighted, e.g. ``` `bash` ``, ``` `python` ``, ``` `yaml` ``, ``` `ini` `` for systemd/screenrc/registry files, ``` `batch` ``, ``` `powershell` ``, ``` `latex` ``. Use ``` `text` `` for command output, error messages, URLs and other non-code samples so they stay deliberately unhighlighted instead of appearing broken.
@@ -28,9 +28,11 @@ Fenced code blocks need a Prism language tag to be highlighted, e.g. ``` `bash` 
 
 Pass an English kebab-case slug to `new-post`. It creates a draft at `src/content/posts/<slug>.md`; edit the `title` for display and set `draft: false` to publish at `/posts/<slug>/`. Other front matter: `published`, `pinned`, `description`, `tags`, `category` (single), and optional `updated`.
 
-## Field Press
+## Voltage kit
 
-The homepage and journal are companion editions of a botanical fieldbook. Both carry their own local copies of the illustrated fern, cosmos and sprig in `src/assets/field/`; neither site needs the other repository to run. `npm run theme:check` verifies these assets and checks consistency when both repositories are present. To copy the other site’s plates into this one, run `npm run theme:sync` in the receiving repository. Each site owns its own layouts and styling in `src/` so that a reading page can behave differently from a portfolio.
+The homepage and the journal share one design kit: tokens, base and component styles, the effects script (`fx.js`, including the WebGL thermal field), the icon sprite, the `dz` mark and the Latin fonts. Each repository carries its own copy, so neither needs the other to build. `npm run kit:check` validates the kit and, when both repositories sit side by side, confirms the copies are identical; `npm run kit:sync` copies the other site's kit into this one. Layouts and site-specific styles stay in each repository.
+
+Chinese titles use DZ Display, a subset of Smiley Sans (得意黑, SIL OFL 1.1) rebuilt automatically after each Eleventy build from `fonts/SmileySans-Oblique.woff2`; see `DESIGN.md`.
 
 See `DESIGN.md` for visual conventions.
 

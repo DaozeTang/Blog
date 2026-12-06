@@ -6,14 +6,14 @@ permalink: /tags/
 eleventyExcludeFromCollections: true
 description: Every tag used across the blog, ordered by how often it appears.
 ---
-
-<header class="page-opening">
-<h1>标签索引 <i lang="en">Tags</i></h1>
-<p>从 {{ collections.tagList.size }} 个标签中找到想读的主题。</p>
-</header>
-<div class="opening-links"><a class="text-link" href="/archive/">文章归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a class="text-link" href="/categories/">分类目录 <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
-<div class="filter" data-term-toolbar hidden><label for="tag-filter">筛选标签</label><input id="tag-filter" type="search" placeholder="输入标签名…" autocomplete="off" spellcheck="false" data-term-filter><small data-term-count role="status" aria-live="polite"></small></div>
-<section class="term-band" data-term-band><h2>常用标签 <small>5 篇以上</small></h2><div class="terms">{% for term in collections.tagList %}{% if term.items.size >= 5 %}<a class="tag" href="/tags/{{ term.slug }}/" data-term-row data-name="{{ term.name | downcase | escape }}" data-slug="{{ term.slug }}">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endif %}{% endfor %}</div></section>
-<section class="term-band" data-term-band><h2>相关主题 <small>2–4 篇</small></h2><div class="terms">{% for term in collections.tagList %}{% if term.items.size >= 2 and term.items.size <= 4 %}<a class="tag" href="/tags/{{ term.slug }}/" data-term-row data-name="{{ term.name | downcase | escape }}" data-slug="{{ term.slug }}">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endif %}{% endfor %}</div></section>
-<section class="term-band" data-term-band><h2>单篇手记 <small>1 篇</small></h2><div class="terms">{% for term in collections.tagList %}{% if term.items.size == 1 %}<a class="tag" href="/tags/{{ term.slug }}/" data-term-row data-name="{{ term.name | downcase | escape }}" data-slug="{{ term.slug }}">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endif %}{% endfor %}</div></section>
+{% capture openingTitle %}标签索引 <i lang="en">Tags</i>{% endcapture %}
+{% capture openingLede %}从 {{ collections.tagList.size }} 个标签中找到想读的主题。{% endcapture %}
+{% capture openingLinks %}<a class="btn btn-ghost btn-s" href="/archive/">文章归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn btn-ghost btn-s" href="/categories/">分类目录 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% endcapture %}
+{% assign openingTag = "Index" %}{% assign openingSeed = 12.6 %}{% include "opening" %}
+<div class="shell tag-page">
+<div class="filter" data-term-toolbar hidden><label for="tag-filter"><svg class="ico" aria-hidden="true"><use href="#i-hash"></use></svg><span class="visually-hidden">筛选标签</span></label><input id="tag-filter" type="search" placeholder="筛选标签…" autocomplete="off" spellcheck="false" data-term-filter><small data-term-count role="status" aria-live="polite"></small></div>
+<section class="term-band" data-term-band data-reveal><h2>常用标签 <small>5 篇以上</small></h2><div class="terms terms-xl">{% for term in collections.tagList %}{% if term.items.size >= 5 %}<a class="tag" href="/tags/{{ term.slug }}/" data-term-row data-name="{{ term.name | downcase | escape }}" data-slug="{{ term.slug }}">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endif %}{% endfor %}</div></section>
+<section class="term-band" data-term-band data-reveal><h2>相关主题 <small>2–4 篇</small></h2><div class="terms terms-l">{% for term in collections.tagList %}{% if term.items.size >= 2 and term.items.size <= 4 %}<a class="tag" href="/tags/{{ term.slug }}/" data-term-row data-name="{{ term.name | downcase | escape }}" data-slug="{{ term.slug }}">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endif %}{% endfor %}</div></section>
+<section class="term-band" data-term-band data-reveal><h2>单篇手记 <small>1 篇</small></h2><div class="terms">{% for term in collections.tagList %}{% if term.items.size == 1 %}<a class="tag" href="/tags/{{ term.slug }}/" data-term-row data-name="{{ term.name | downcase | escape }}" data-slug="{{ term.slug }}">#{{ term.name }} <small>{{ term.items.size }}</small></a>{% endif %}{% endfor %}</div></section>
 <p class="empty" data-term-empty hidden>没有匹配的标签。试试更短的关键词。</p>
+</div>
