@@ -1,11 +1,13 @@
 <footer class="journal-footer">
-  <div class="shell journal-footer__inner">
-    <small>© {{ site.start_year }}–{{ "now" | date: "%Y" }} {{ site.author.name }}</small>
-    <nav class="journal-footer__nav" aria-label="页脚导航">
-      <a href="/archive/">文章归档</a>
-      <a href="{{ site.author.homepage }}">个人主页</a>
-      <a href="/rss.xml">RSS 订阅</a>
-      <a href="/sitemap.xml" lang="en">Sitemap</a>
-    </nav>
+  <div class="shell">
+    <div class="journal-footer__inner">
+      <small>© {{ site.start_year }}–{{ "now" | date: "%Y" }} {{ site.author.name }}</small>
+      <nav class="journal-footer__nav" aria-label="页脚导航">
+        <a href="/archive/">文章归档</a>
+        <a href="{{ site.author.homepage }}">个人主页</a>
+        <a href="/rss.xml">RSS 订阅</a>
+        <a href="/sitemap.xml" lang="en">Sitemap</a>
+      </nav>
+    </div>
   </div>
 </footer>
