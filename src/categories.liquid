@@ -13,5 +13,5 @@ eleventyExcludeFromCollections: true
 {% capture openingTitle %}<span class="opening-swatch tone-{{ term.name | tone }}" aria-hidden="true"></span>{{ term.name | escape }} <i lang="en">Subject</i>{% endcapture %}
 {% capture openingLede %}共 {{ term.items.size }} 篇手记，最近更新的文章在前。{% endcapture %}
 {% capture openingLinks %}<a class="btn btn-ghost btn-s" href="/categories/">全部分类 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a class="btn btn-ghost btn-s" href="/archive/">归档 <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{% endcapture %}
-{% assign openingTag = "Category" %}{% assign openingSeed = term.items.size | times: 2.3 %}{% include "opening" %}
+{% assign openingSeed = term.items.size | times: 2.3 %}{% include "opening" %}
 <section class="shell list-page" aria-label="文章列表"><h2 class="visually-hidden">文章列表</h2>{% assign posts = term.items %}{% include "post-list" %}</section>

@@ -12,13 +12,10 @@ navTitle: Posts
     <header class="post-hero">
         <div class="field" data-field data-field-energy="-0.07" data-field-seed="{{ title | size | times: 1.37 }}" data-field-focus="0.9,0.25,0.22" data-field-zoom="1.1"></div>
         <div class="shell">
-            <nav class="post-path" data-pagefind-ignore aria-label="手记路径"><a class="chip" href="/"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>技术手记</a>
-            {% if category and category != "" %}<a class="chip chip-fill" href="/categories/{{ category | ghSlug }}/">{{ category }}</a>{% endif %}
-            {% if pinned %}<span class="chip">置顶</span>{% endif %}
-            </nav>
             <h1 class="post-title">{{ title }}</h1>
 
             <ul class="post-meta" data-pagefind-ignore>
+                {% if category and category != "" %}<li><span class="post-meta__k">分类</span><a href="/categories/{{ category | ghSlug }}/">{{ category }}</a></li>{% endif %}
                 <li><span class="post-meta__k">发布</span><time datetime="{{ published | isoDate }}">{{ published | readableDate }}</time></li>
                 {% if updated %}<li><span class="post-meta__k">更新</span><span>{{ updated | readableDate }}</span></li>{% endif %}
                 <li><span class="post-meta__k">阅读</span><span>{{ content | readingTime | replace: " min read", " 分钟" }}</span></li>

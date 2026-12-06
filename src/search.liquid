@@ -7,7 +7,7 @@ headExtra: '<link href="/pagefind/pagefind-ui.css" rel="stylesheet">'
 ---
 {% capture openingTitle %}全文搜索 <i lang="en">Search</i>{% endcapture %}
 {% capture openingLede %}输入关键词，在 {{ collections.posts.size }} 篇手记的标题与正文中查找。{% endcapture %}
-{% assign openingTag = "Pagefind" %}{% assign openingSeed = 19.4 %}{% include "opening" %}
+{% assign openingSeed = 19.4 %}{% include "opening" %}
 <div class="shell search-layout"><section class="search-main card" aria-label="搜索结果"><div id="search" class="pagefind-box"></div><noscript>启用 JavaScript 以使用全文搜索，或<a href="/archive/">浏览文章归档</a>。</noscript>
 <p class="search-hint">用引号搜索完整短语。按 <kbd>/</kbd> 从任意页面打开搜索。</p></section>
 <aside class="card aside-card"><div class="dir-label"><h2>常用关键词</h2><i lang="en">Try</i></div><div class="terms">{% for term in collections.tagList limit: 8 %}<a class="tag" href="/tags/{{ term.slug }}/" data-search-query="{{ term.name | escape }}">{{ term.name }}</a>{% endfor %}</div></aside></div>

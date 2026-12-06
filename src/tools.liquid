@@ -7,7 +7,7 @@ description: 我构建并部署的在线小工具合集。
 ---
 {% capture openingTitle %}小工具 <i lang="en">Tools</i>{% endcapture %}
 {% capture openingLede %}我写的一些小工具。打开浏览器就能用，数据留在自己的设备上。{% endcapture %}
-{% assign openingTag = "Workshop" %}{% assign openingSeed = 15.2 %}{% include "opening" %}
+{% assign openingSeed = 15.2 %}{% include "opening" %}
 <ol class="shell tool-list" data-stagger>
 {% assign tones = "volt,pink,cyan,violet,orange" | split: "," %}{% for tool in tools %}{% assign t = forloop.index0 | modulo: 5 %}
 <li class="tone-{{ tones[t] }}" data-reveal><article class="tool-entry card spot"><div class="tool-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div><div class="tool-copy"><h2><a href="{{ tool.url }}">{{ tool.name }}</a></h2><p class="tool-tagline">{{ tool.tagline }}</p><p class="tool-desc">{{ tool.description }}</p>

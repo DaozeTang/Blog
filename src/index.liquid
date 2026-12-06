@@ -33,7 +33,7 @@ eleventyExcludeFromCollections: true
 {% else %}
 <header class="opening opening--compact">
 <div class="field" data-field data-field-energy="-0.06" data-field-seed="{{ pagination.pageNumber | times: 3.7 }}" data-field-focus="0.86,0.3,0.3"></div>
-<div class="shell"><p class="opening-kicker" data-reveal><span class="chip"><span class="live-dot"></span>技术手记</span><span class="chip">Page {{ pagination.pageNumber | plus: 1 }} / {{ pagination.pages.size }}</span></p><h1 class="opening-title" data-reveal>手记 <i>第 {{ pagination.pageNumber | plus: 1 }} 页</i></h1></div>
+<div class="shell"><h1 class="opening-title" data-reveal>手记 <i>第 {{ pagination.pageNumber | plus: 1 }} 页</i></h1></div>
 </header>
 {% endif %}
 <div class="shell journal">

@@ -7,7 +7,7 @@ permalink: /archive/
 {% capture openingTitle %}文章归档 <i lang="en">Archive</i>{% endcapture %}
 {% capture openingLede %}共 {{ collections.posts.size }} 篇手记，按写作年份整理。{% endcapture %}
 {% capture openingFacts %}<span><b>{{ collections.posts.size }}</b> 篇手记</span><span><b>{{ collections.postsByYear.size }}</b> 个年份</span><span><b>{{ collections.categories.size }}</b> 个分类</span><span><b>{{ collections.tagList.size }}</b> 个标签</span>{% endcapture %}
-{% assign openingTag = "Chronology" %}{% assign openingSeed = 6.1 %}{% include "opening" %}
+{% assign openingSeed = 6.1 %}{% include "opening" %}
 <div class="shell archive-grid"><div><section id="timeline" aria-labelledby="timeline-title">
 <header class="sec-head" data-reveal><span class="sec-idx"><b>01</b>By year</span><h2 class="sec-title" id="timeline-title">写作年表 <em lang="en">Chronology</em></h2><span class="sec-rule" aria-hidden="true"></span></header>
 {% for group in collections.postsByYear %}
