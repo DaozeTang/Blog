@@ -9,7 +9,7 @@ description: 我构建并部署的在线小工具合集。
 {% capture openingLede %}我写的一些小工具。打开浏览器就能用，数据留在自己的设备上。{% endcapture %}
 {% assign openingSeed = 15.2 %}{% include "opening" %}
 <ol class="shell tool-list" data-stagger>
-{% assign tones = "volt,pink,cyan,violet,orange" | split: "," %}{% for tool in tools %}{% assign t = forloop.index0 | modulo: 5 %}
+{% assign tones = "volt,pink,cyan,teal,orange" | split: "," %}{% for tool in tools %}{% assign t = forloop.index0 | modulo: 5 %}
 <li class="tone-{{ tones[t] }}" data-reveal><article class="tool-entry card spot"><div class="tool-num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div><div class="tool-copy"><h2><a href="{{ tool.url }}">{{ tool.name }}</a></h2><p class="tool-tagline">{{ tool.tagline }}</p><p class="tool-desc">{{ tool.description }}</p>
 {% if tool.tech %}<ul class="tech">{% for t in tool.tech %}<li class="chip">{{ t }}</li>{% endfor %}</ul>{% endif %}
 <div class="tool-actions"><a class="btn btn-volt btn-s" href="{{ tool.url }}" target="_blank" rel="noopener">打开工具 <svg class="ico ico-out" aria-hidden="true"><use href="#i-external"></use></svg></a>{% if tool.repo %}<a class="btn btn-ghost btn-s" href="{{ tool.repo }}" target="_blank" rel="noopener">查看源码 <svg class="ico ico-out" aria-hidden="true"><use href="#i-external"></use></svg></a>{% endif %}</div></div></article></li>

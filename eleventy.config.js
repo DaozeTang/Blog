@@ -129,7 +129,7 @@ module.exports = function (eleventyConfig) {
 
     // Each category keeps one accent tone, assigned by rank so the largest
     // subjects get the strongest colours. Tags stay neutral.
-    const TONES = ["volt", "pink", "cyan", "violet", "orange", "blue"];
+    const TONES = ["volt", "pink", "cyan", "teal", "orange", "blue"];
     const categoryTones = new Map();
     eleventyConfig.addCollection("categories", (api) => {
         const terms = collectTerms(livePosts(api).sort(byDateDesc), "category");

@@ -6,7 +6,7 @@ The journal is the loud cover and quiet reading room of the same building as dzt
 
 The cover sets 技术手记 in **DZ Display** (a renamed subset of Smiley Sans / 得意黑) above a gradient FIELD NOTES, over the live thermal field shared with the homepage. A glass terminal types `ls --by-subject` and lists the categories as coloured meters, then tails the newest post.
 
-Every category owns an accent (volt, pink, cyan, violet, orange, blue — by size), and that colour follows a post everywhere: its chip in the feed, the date tile on hover, the subject card, the heading markers, list bullets, link underlines, contents rail and code-block labels inside the article.
+Every category owns an accent (volt, pink, cyan, teal, orange, blue — by size), and that colour follows a post everywhere: its chip in the feed, the date tile on hover, the subject card, the heading markers, list bullets, link underlines, contents rail and code-block labels inside the article.
 
 | Role | Colour |
 | --- | --- |
@@ -14,7 +14,8 @@ Every category owns an accent (volt, pink, cyan, violet, orange, blue — by siz
 | Paper (light ground) | `#f2f0ea` |
 | Volt (primary accent) | `#d6ff3d` |
 | Hot pink | `#ff3d8a` |
-| Violet | `#6e4dff` |
+| Teal (filled accents) | `#28786c` |
+| Deep teal (light-theme text and links) | `#216e62` |
 | Cyan | `#33e1ff` |
 | Orange | `#ff7a2e` |
 
