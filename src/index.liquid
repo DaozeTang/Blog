@@ -27,9 +27,6 @@ eleventyExcludeFromCollections: true
 </div>
 </div>
 </section>
-<div class="tapes" aria-hidden="true">
-{% assign tapeTones = "pink,volt" | split: "," %}{% for tone in tapeTones %}<div class="marquee tape tape-{{ forloop.index }} tone-{{ tone }}{% if forloop.last %} marquee-reverse{% endif %}" style="--speed:{% if forloop.first %}70s{% else %}84s{% endif %}"><div class="marquee-track">{% for copy in (1..2) %}<div class="marquee-set">{% for term in collections.tagList limit: 16 offset: forloop.parentloop.index0 %}<span class="marquee-item">#{{ term.name }}<svg class="ico"><use href="#i-spark"></use></svg></span>{% endfor %}</div>{% endfor %}</div></div>{% endfor %}
-</div>
 {% else %}
 <header class="opening opening--compact">
 <div class="field" data-field data-field-energy="-0.06" data-field-seed="{{ pagination.pageNumber | times: 3.7 }}" data-field-focus="0.86,0.3,0.3"></div>
